@@ -22,7 +22,7 @@ h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.08}
 .lbl b{font-weight:500;color:var(--bur);margin-right:10px}
 .serif{font-family:"DM Serif Display",serif;font-style:italic;font-weight:400;letter-spacing:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 26px;font:500 14px/1 Poppins;letter-spacing:.02em;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
-.btn-p{background-color:#111;background-image:linear-gradient(105deg,#111 0%,#111 55%,#2a0b17 82%,#4a1426 100%);background-size:230% 100%;background-position:0 0;color:#fff;transition:background-position .6s cubic-bezier(.4,0,.2,1)}.btn-p:hover,.btn-p:focus-visible{background-position:100% 0}
+.btn-p{background-color:#111;background-image:linear-gradient(0deg,#4a1426 0%,#2a0b17 22%,#111 52%,#111 100%);background-size:100% 240%;background-position:0 0;color:#fff;transition:background-position .6s cubic-bezier(.4,0,.2,1)}.btn-p:hover,.btn-p:focus-visible{background-position:0 100%}
 .btn-s{border:1px solid currentColor}.btn-s:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .arrow{width:18px;height:18px;flex:none}
 .sec{padding:72px 0}
@@ -68,12 +68,15 @@ h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.08}
 .menu nav a span{font:500 11px/1 Poppins;letter-spacing:.2em;color:var(--bur)}
 .menu-b{margin-top:auto;padding-top:28px;display:grid;gap:10px}
 .menu-b p{margin:0 0 6px;font-size:13px;color:var(--gra)}
+.lang{display:flex;border:1px solid var(--lin);width:max-content;margin-bottom:6px}.lang a{min-width:54px;min-height:42px;display:grid;place-content:center;font-size:13px;font-weight:500;letter-spacing:.06em;text-decoration:none;color:var(--gra);cursor:pointer}.lang a+a{border-left:1px solid var(--lin)}.lang a[aria-current]{background:#111;color:#fff;cursor:default}
+.menu-b .btn{position:relative;padding:0 42px;white-space:nowrap;font-size:13px}.menu-b .btn svg{position:absolute;top:50%;margin-top:-9px}.menu-b .btn-s svg{left:20px}.menu-b .btn-p svg,.menu-b .btn-go svg{right:20px}
+.hd-lang{display:none}@media(min-width:1000px){.hd-lang{display:flex;gap:14px;margin-right:22px;font-size:12px;font-weight:500;letter-spacing:.08em}.hd-lang a{text-decoration:none;opacity:.55;cursor:pointer}.hd-lang a[aria-current]{opacity:1;cursor:default}.hd-lang a:hover{opacity:1}}
 </style>
 <header class="hd" id="hd">
  <div class="wrap">
   <a href="index.html" aria-label="Deer Design – strona główna"><span class="logo-w"></span></a>
   <nav class="hd-nav" aria-label="Główna"><a href="oferta.html">Oferta</a><a href="realizacje.html">Realizacje</a><a href="jak-pracujemy.html">Jak pracujemy</a><a href="kontakt.html#showroomy">Showroomy</a><a href="kontakt.html">Kontakt</a></nav>
-  <div class="hd-r"><a class="hd-tel" href="tel:+48883555647" aria-label="Zadzwoń: 883 555 647"><svg><use href="#i-tel"/></svg><span>883 555 647</span></a><button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false">Menu<i></i></button></div>
+  <div class="hd-r"><span class="hd-lang" role="group" aria-label="Język strony"><a aria-current="true">PL</a><a href="#" data-next="Wersja angielska strony (EN)">EN</a><a href="#" data-next="Wersja ukraińska strony (UA)">UA</a></span><a class="hd-tel" href="tel:+48883555647" aria-label="Zadzwoń: 883 555 647"><svg><use href="#i-tel"/></svg><span>883 555 647</span></a><button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false">Menu<i></i></button></div>
  </div>
 </header>
 <div class="scrim" id="scrim"></div>
@@ -82,7 +85,7 @@ h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.08}
  <nav aria-label="Menu mobilne">
   <a href="oferta.html">Oferta <span>3 programy</span></a><a href="realizacje.html">Realizacje <span>6 projektów</span></a><a href="jak-pracujemy.html">Jak pracujemy <span>5 kroków</span></a><a href="kontakt.html#showroomy">Showroomy <span>3 miasta</span></a><a href="kontakt.html">Kontakt</a>
  </nav>
- <div class="menu-b"><p>Raty na wykończenie do 50 000 zł · 2–60 rat</p><a class="btn btn-p" href="#kontakt">Umów spotkanie w showroomie <svg class="arrow"><use href="#i-arr"/></svg></a><a class="btn btn-s" href="tel:+48883555647"><svg class="arrow"><use href="#i-tel"/></svg>883 555 647</a></div>
+ <div class="menu-b"><div class="lang" role="group" aria-label="Język strony"><a aria-current="true">PL</a><a href="#" data-next="Wersja angielska strony (EN)">EN</a><a href="#" data-next="Wersja ukraińska strony (UA)">UA</a></div><p>Raty na wykończenie do 50 000 zł · 2–60 rat</p><a class="btn btn-p" href="#kontakt">Umów spotkanie w showroomie <svg class="arrow"><use href="#i-arr"/></svg></a><a class="btn btn-s" href="tel:+48883555647"><svg class="arrow"><use href="#i-tel"/></svg>883 555 647</a></div>
 </div>
 
 <main id="top">
@@ -130,9 +133,9 @@ h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.08}
 .prog:hover .prog-ph img{transform:scale(1.07)}
 .prog-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,0) 22%);pointer-events:none}
 .prog-n{position:absolute;top:18px;left:18px;z-index:1;color:#fff;font:500 12px/1 Poppins;letter-spacing:.2em}
-.prog-cta{position:absolute;left:0;bottom:0;z-index:1;display:inline-flex;align-items:center;gap:10px;padding:14px 18px;background:#fff;color:#111;font:500 13px/1 Poppins;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
-.prog-cta .arrow{transition:transform .3s}
-.prog:hover .prog-cta{background:#111;color:#fff}.prog:hover .prog-cta .arrow{transform:translateX(4px)}
+.prog-cta{position:absolute;right:0;bottom:0;z-index:1;display:inline-flex;align-items:center;gap:10px;padding:14px 18px;background:#fff;color:#111;font:500 13px/1 Poppins;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
+.prog-cta .arrow{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.prog:hover .prog-cta .arrow{transform:translateX(6px)}
 .prog-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:2px}
 .prog h3{font-size:clamp(30px,8vw,40px);line-height:1;font-weight:400}
 .prog h3 .serif{font-size:.66em;color:#471224;margin-left:6px}
@@ -199,7 +202,7 @@ h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.08}
 .stage-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .stage-nav{display:flex;gap:6px;flex:none}
 .stage-nav button{width:44px;height:44px;border:1px solid var(--ink);display:grid;place-content:center;transition:background .2s,color .2s,opacity .2s}
-.stage-nav button:hover{background:linear-gradient(135deg,#111 40%,#3a0f1f);border-color:#111;color:#fff}
+.stage-nav button:hover{background:linear-gradient(0deg,#3a0f1f,#111 60%);border-color:#111;color:#fff}
 .stage-nav button:first-child svg{transform:rotate(180deg)}
 .stage-nav button[disabled]{opacity:.25;cursor:default;background:none;color:inherit}
 .anim-n .stage-b,.anim-p .stage-b{animation:fadeT .35s ease}
@@ -264,7 +267,7 @@ h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.08}
 .calm-ctl{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
 .calm-ctl .ind-bar{background:rgba(34,48,42,.15)}.calm-ctl .ind-bar i{background:#22302A;width:16.7%}
 .calm-ctl .navs button{border-color:rgba(34,48,42,.25)}
-.calm li{flex:0 0 58%;scroll-snap-align:start;display:grid;grid-template-rows:auto auto;align-content:start;gap:14px;background:rgba(255,255,255,.62);backdrop-filter:blur(6px);padding:18px 16px 20px;opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+.calm li{flex:0 0 58%;scroll-snap-align:start;display:grid;grid-template-rows:auto auto;align-content:start;gap:14px;background:rgba(255,255,255,.62);backdrop-filter:blur(6px);padding:18px 16px 20px;opacity:1}
 .calm li.in{opacity:1;transform:none}
 .calm li svg{width:34px;height:34px;color:#4F6B5C}
 .calm li b{display:block;font-weight:500;font-size:15px;line-height:1.3;margin-bottom:4px}
@@ -336,7 +339,7 @@ h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.08}
 .nums strong{font-weight:300;font-size:clamp(36px,10vw,64px);line-height:1;color:var(--bur)}
 .nums span{font-size:13px;color:var(--gra);max-width:16em}
 .hide{display:none!important}
-.dbc{display:grid;grid-template-columns:88px 1fr 48px;gap:16px;align-items:center;padding:16px 16px 16px 18px;background:var(--off,#F6F6F6);text-decoration:none;color:#111}.dbc-img{width:88px;aspect-ratio:1;overflow:hidden;box-shadow:0 10px 22px rgba(0,0,0,.18);transform:rotate(-4deg);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}.dbc:hover .dbc-img{transform:rotate(0) translateY(-4px);box-shadow:0 16px 30px rgba(0,0,0,.22)}.dbc-img img{width:100%;height:100%;object-fit:cover}.dbc-t small{display:block;font:500 10.5px/1.2 Poppins;letter-spacing:.18em;text-transform:uppercase;color:#4D4D4D}.dbc-t b{display:block;font-weight:400;font-size:22px;line-height:1.15;margin:6px 0 3px}.dbc-t span{display:block;font-size:13px;line-height:1.45;color:#4D4D4D}.dbc-go{width:48px;height:48px;display:grid;place-content:center;background:#111;color:#fff;transition:background .4s}.dbc-go svg{width:20px;height:20px}.dbc:hover .dbc-go{background:linear-gradient(135deg,#111 35%,#4a1426)}@media(min-width:1000px){.dbc{grid-template-columns:104px 1fr 52px;max-width:520px;justify-self:end;padding:18px 18px 18px 22px}.dbc-img{width:104px}}
+.dbc{display:grid;grid-template-columns:120px 1fr 48px;gap:16px;align-items:center;padding:0 16px 0 0;min-height:120px;background:var(--off,#F6F6F6);text-decoration:none;color:#111;overflow:hidden}.dbc-img{align-self:stretch;overflow:hidden}.dbc-img img{width:100%;height:100%;object-fit:cover;object-position:72% 50%;transition:transform 1s cubic-bezier(.2,.7,.2,1)}.dbc:hover .dbc-img img{transform:scale(1.05)}.dbc-t{padding:16px 0}.dbc-t small{display:block;font:500 10.5px/1.2 Poppins;letter-spacing:.18em;text-transform:uppercase;color:#4D4D4D}.dbc-t b{display:block;font-weight:400;font-size:22px;line-height:1.15;margin:6px 0 3px}.dbc-t span{display:block;font-size:13px;line-height:1.45;color:#4D4D4D}.dbc-go{width:48px;height:48px;display:grid;place-content:center;background:#111;color:#fff;transition:background .4s}.dbc-go svg{width:20px;height:20px}.dbc:hover .dbc-go{background:linear-gradient(0deg,#4a1426,#111 60%)}@media(min-width:1000px){.dbc{grid-template-columns:150px 1fr 52px;max-width:540px;justify-self:end;min-height:150px;padding-right:20px}}
 @media(min-width:1000px){.rz{grid-template-columns:1.15fr 1fr;gap:16px}.feat figure{aspect-ratio:auto;height:100%;min-height:640px}.grid4{gap:28px 16px}.grid4 figure{aspect-ratio:4/3}.all{grid-template-columns:auto 1fr;align-items:center;gap:24px}.all .btn{width:auto}.book{max-width:480px;justify-self:end}.nums ul{grid-template-columns:repeat(4,1fr)}}
 </style>
 <section class="sec" id="realizacje">
@@ -413,7 +416,9 @@ h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.08}
 .vid.big .vid-t{display:none}
 .vid-close{display:none}
 .vid.big .vid-close{display:inline-flex;position:absolute;right:10px;top:10px;z-index:1;background:#fff;color:var(--ink);padding:8px 12px;font-size:12px;font-weight:500}
-form{display:grid;gap:16px;border-top:1px solid var(--ink);padding-top:22px}
+form{display:grid;gap:14px;background:#fff;padding:24px 18px 26px;border-top:3px solid #111;box-shadow:0 18px 40px rgba(0,0,0,.06)}
+.fhead{display:grid;gap:8px;padding-bottom:6px}.fhead .lbl{color:#471224}.fhead h3{font-size:clamp(26px,7vw,34px);font-weight:400}.fhead p{margin:0;font-size:14px;color:var(--gra)}
+.fstep{display:flex;align-items:center;gap:10px;margin:10px 0 -4px;font-size:13px;font-weight:500;letter-spacing:.02em;border-top:1px solid var(--lin);padding-top:16px}.fstep b{width:24px;height:24px;display:grid;place-content:center;background:#111;color:#fff;font-size:12px;font-weight:500}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{font-size:12px;font-weight:500;margin-bottom:8px;padding:0}
 .row2{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
@@ -424,9 +429,9 @@ legend{font-size:12px;font-weight:500;margin-bottom:8px;padding:0}
 .cells span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;font-size:13.5px;font-weight:400;cursor:pointer;transition:background .2s,color .2s;text-align:center}
 .cells input:checked+span{background:var(--ink);color:#fff}
 .cells input:focus-visible+span{outline:2px solid var(--bur);outline-offset:-2px}
-.f{display:grid;gap:2px}
+.f{display:grid;gap:6px}
 .f label{font-size:12px;font-weight:500}
-.f input,.f textarea{font:300 16px/1.4 Poppins;padding:9px 0;border:0;border-bottom:1px solid #cfc9c4;background:transparent;color:var(--ink);width:100%}
+.f input,.f textarea{font:300 16px/1.4 Poppins;padding:12px 14px;border:1px solid #d6d0ca;background:#fff;color:var(--ink);width:100%}
 .f textarea{height:72px;resize:vertical}
 .f input:focus,.f textarea:focus{outline:0;border-color:var(--bur)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -448,27 +453,32 @@ form .btn{width:100%}
 .sent.show{display:grid}
 .sent h3{font-size:clamp(32px,8vw,48px)}
 .sent p{margin:0;color:var(--gra)}
-@media(min-width:1000px){.k{grid-template-columns:1fr 1.1fr;gap:72px;align-items:start}.k-l{position:sticky;top:110px;display:grid;gap:32px}.vid,.vid.big{grid-template-columns:1fr;padding:0;background:none;margin-top:0}.vid .vid-t{display:none}.vid-m{cursor:default}form{gap:20px;padding-top:28px}}
+@media(min-width:1000px){.k{grid-template-columns:1fr 1.1fr;gap:72px;align-items:start}.k-l{position:sticky;top:110px;display:grid;gap:32px}.vid,.vid.big{grid-template-columns:1fr;padding:0;background:none;margin-top:0}.vid .vid-t{display:none}.vid-m{cursor:default}form{gap:16px;padding:40px 40px 42px}}
 </style>
-<section class="sec" id="kontakt">
+<section class="sec" id="kontakt" style="background:#F6F6F6">
  <div class="wrap k">
   <div class="k-l">
-   <div class="k-h"><span class="lbl"><b>06</b>Kontakt</span><h2>Porozmawiajmy o Twoim domu.</h2><p>Wypełnij formularz, a my zadbamy o resztę. Wolisz od razu wybrać termin?</p>
-    <div class="k-q"><a class="btn btn-s" href="#" data-next="Kalendarz – wybór terminu spotkania">Umów spotkanie</a><a class="tel" href="tel:+48883555647"><svg><use href="#i-tel"/></svg>883 555 647</a></div></div>
+   <div class="k-h"><span class="lbl"><b>06</b>Kontakt</span><h2>Porozmawiajmy o Twoim domu.</h2><p>Zostaw wiadomość w formularzu albo od razu wybierz termin spotkania w showroomie lub online.</p>
+    <div class="k-q"><a class="btn btn-s" href="#kontakt" data-book>Umów spotkanie</a><a class="tel" href="tel:+48883555647"><svg><use href="#i-tel"/></svg>883 555 647</a></div></div>
    <button class="vid" id="vid" type="button" aria-label="Odtwórz film z dźwiękiem"><span class="vid-m"><video id="formVid" src="video/formularz.webm" poster="img/form-poster.jpg" muted loop playsinline preload="metadata"></video><span class="vid-close" id="vidClose">Zamknij ×</span></span><span class="vid-t"><b>Kupiłeś dom lub mieszkanie?</b><span style="font-size:13px;color:var(--gra)">Zobacz, jak zaczynamy współpracę (37 s)</span><br><small><svg><use href="#i-play"/></svg>Odtwórz z dźwiękiem</small></span></button>
   </div>
   <div>
    <form id="form" novalidate>
+    <div class="fhead"><span class="lbl">Formularz kontaktowy</span><h3>Napisz do nas</h3><p>Wypełnij formularz, a my zadbamy o resztę. Pola oznaczone * są wymagane.</p></div>
+    <p class="fstep"><b>1</b>Showroom</p>
     <fieldset data-req><legend>Wybierz oddział*</legend><div class="cells"><label><input type="radio" name="oddzial" value="Warszawa"><span>Warszawa</span></label><label><input type="radio" name="oddzial" value="Kraków"><span>Kraków</span></label><label><input type="radio" name="oddzial" value="Trójmiasto"><span>Trójmiasto</span></label></div><span class="err">Wybierz oddział.</span></fieldset>
+    <p class="fstep"><b>2</b>Nieruchomość</p>
     <div class="row2">
      <fieldset data-req><legend>Rynek nieruchomości*</legend><div class="cells"><label><input type="radio" name="rynek" value="pierwotny"><span>Pierwotny</span></label><label><input type="radio" name="rynek" value="wtórny"><span>Wtórny</span></label></div><span class="err">Wybierz rynek.</span></fieldset>
      <fieldset data-req><legend>Inwestycyjna?*</legend><div class="cells"><label><input type="radio" name="inw" value="tak"><span>Tak</span></label><label><input type="radio" name="inw" value="nie"><span>Nie</span></label></div><span class="err">Zaznacz.</span></fieldset>
     </div>
+    <p class="fstep"><b>3</b>Twoje dane</p>
     <div class="f"><label for="fn">Imię i nazwisko*</label><input id="fn" name="fn" autocomplete="name" required><span class="err">Podaj imię i nazwisko.</span></div>
     <div class="two">
      <div class="f"><label for="fe">E-mail*</label><input id="fe" name="fe" type="email" autocomplete="email" required><span class="err">Podaj poprawny e-mail.</span></div>
      <div class="f"><label for="ft">Telefon*</label><input id="ft" name="ft" type="tel" autocomplete="tel" required pattern="[0-9 +()-]{9,}"><span class="err">Podaj numer.</span></div>
     </div>
+    <p class="fstep"><b>4</b>Wiadomość</p>
     <div class="f"><label for="fm">Wiadomość*</label><textarea id="fm" name="fm" required placeholder="Deweloper, inwestycja, metraż, termin odbioru"></textarea><span class="err">Napisz kilka słów o mieszkaniu.</span></div>
     <div class="cons">
      <div class="con" data-req><input type="checkbox" id="c1" name="c1"><label for="c1" class="t">Wyrażam zgodę na przetwarzanie moich danych osobowych przez Deer Design Sp. z o.o. w celach marketingu usług własnych oraz usług i towarów spółek z grupy… [pełna treść zgody jak na deerdesign.pl]</label><button type="button" data-exp>Rozwiń</button></div>
@@ -519,18 +529,18 @@ form .btn{width:100%}
 <!-- Rezerwacja: zielony pasek z najbliższym wolnym terminem + panel wyboru terminu -->
 <style>
 :root{--go:#2F5D48;--go2:#244A39;--goL:#E8F0EB}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:0 0 env(safe-area-inset-bottom);background:var(--go);transform:translateY(110%);transition:transform .35s}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:0 0 env(safe-area-inset-bottom);background:#471224;transform:translateY(110%);transition:transform .35s}
 .bar.on{transform:none}
 .bar-b{width:100%;display:flex;align-items:center;gap:12px;min-height:64px;padding:0 0 0 18px;color:#fff;text-align:left}
-.pulse{position:relative;width:10px;height:10px;flex:none;border-radius:50%;background:#8FE0B0}
-.pulse::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #8FE0B0;animation:ping 2s ease-out infinite}
+.pulse{position:relative;width:10px;height:10px;flex:none;border-radius:50%;background:#F2C4D2}
+.pulse::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #F2C4D2;animation:ping 2s ease-out infinite}
 @keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.6);opacity:0}}
 .bar-t{flex:1;display:grid;gap:3px;line-height:1.2}
 .bar-t small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
 .bar-t b{font-weight:500;font-size:14.5px}
-.bar-c{align-self:stretch;display:flex;align-items:center;gap:8px;padding:0 18px;background:var(--go2);font-weight:500;font-size:14px}
+.bar-c{align-self:stretch;display:flex;align-items:center;gap:8px;padding:0 18px;background:#2E0B17;font-weight:500;font-size:14px}
 .bar-c svg{width:18px;height:18px}
-@media(min-width:1000px){.bar{left:auto;right:24px;bottom:24px;width:400px;box-shadow:0 14px 40px rgba(20,40,30,.3)}}
+@media(min-width:1000px){.bar{left:auto;right:24px;bottom:24px;width:400px;box-shadow:0 14px 40px rgba(46,11,23,.35)}}
 .sh-bg{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .sh-bg.open{opacity:1;visibility:visible}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:81;max-height:92svh;overflow-y:auto;overflow-x:hidden;background:#fff;padding:0 var(--g) calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);visibility:hidden}
@@ -755,6 +765,7 @@ $('#barOpen').onclick=()=>openSh(true);$('#shX').onclick=()=>openSh(false);shBg.
 addEventListener('keydown',e=>{if(e.key==='Escape')openSh(false)});
 $go.onclick=()=>{openSh(false);const d=days[bk.d];toast.innerHTML=`<b>Kolejny etap projektu</b>Krok 2: podsumowanie i dane kontaktowe – ${DN[d.getDay()]} ${d.getDate()} ${MF[d.getMonth()]}, ${TIMES[bk.h]}`;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200)};
 document.querySelectorAll('a[href="#kontakt"]').forEach(a=>{if(/Umów spotkanie/.test(a.textContent)&&!a.closest('.k-q'))a.addEventListener('click',e=>{e.preventDefault();openSh(true)})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b){e.preventDefault();openSh(true)}});
 renderBar();
 }
 
