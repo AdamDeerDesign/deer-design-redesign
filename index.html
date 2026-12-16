@@ -84,7 +84,7 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 <main id="top">
 <!-- 01 HERO -->
 <style>
-.hero{position:relative;height:100vh;height:100svh;min-height:520px;color:#fff;overflow:hidden;background:#151515}
+.hero{position:relative;height:calc(100vh - 92px);height:calc(100svh - 92px);min-height:480px;color:#fff;overflow:hidden;background:#151515}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,11,23,.5) 0,rgba(46,11,23,0) 22%,rgba(71,18,36,0) 40%,rgba(71,18,36,.72) 76%,rgba(46,11,23,.94) 100%)}
 .hero-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--g)}
@@ -96,7 +96,7 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 .hero-link:hover{opacity:.8}
 .pause{display:inline-flex;align-items:center;gap:8px;font:500 11px/1 Poppins;letter-spacing:.18em;text-transform:uppercase;opacity:.8;min-height:44px}
 .logo-cut{max-width:var(--max);width:100%;margin:0 auto;aspect-ratio:972/134;background:currentColor;-webkit-mask:url(img/logotyp.svg) center/100% 100% no-repeat;mask:url(img/logotyp.svg) center/100% 100% no-repeat}
-@media(max-height:600px){.hero p{display:none}.hero h1{font-size:27px}}
+@media(max-height:680px){.hero p{display:none}}@media(max-height:600px){.hero h1{font-size:27px}}
 @media(min-width:1000px){.hero-c{grid-template-columns:1.3fr 1fr;align-items:end;gap:20px 48px;margin-bottom:40px}.hero h1{grid-row:1/3}.hero-a{justify-content:flex-start;gap:36px}}
 </style>
 <section class="hero" aria-label="Wnętrza pod klucz">
@@ -142,7 +142,7 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 .more{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-weight:500;font-size:14px;text-decoration:none;border-bottom:1px solid var(--bur);padding-bottom:6px}
 @media(min-width:1000px){.rail{max-width:var(--max);margin:0 auto;gap:16px}.prog{flex:1 1 0;aspect-ratio:auto;height:620px;padding:32px}.rail-ctl .navs{display:none}}
 </style>
-<section class="sec" id="programy">
+<section class="sec" id="programy" style="padding-top:34px">
  <div class="wrap sec-h"><span class="lbl"><b>02</b>Programy pod klucz</span><h2>Trzy drogi do gotowego domu.</h2><p>Projekt, materiały, koordynacja prac i 2 lata gwarancji – w każdym programie.</p></div>
  <div class="rail" id="progRail" tabindex="0" aria-label="Programy – przewiń w bok"></div>
  <div class="wrap"><div class="rail-ctl"><div class="ind"><span id="progNum">01 / 03</span><span class="ind-bar"><i id="progBar"></i></span></div><div class="navs"><button class="prev" data-rail="progRail" data-dir="-1" aria-label="Poprzedni program"><svg class="arrow"><use href="#i-arr"/></svg></button><button data-rail="progRail" data-dir="1" aria-label="Następny program"><svg class="arrow"><use href="#i-arr"/></svg></button></div></div>
@@ -164,49 +164,90 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 .prog5 button[aria-selected=true]{color:var(--ink)}
 .prog5 button[aria-selected=true] small{color:var(--bur)}
 .stage{margin-top:16px;touch-action:pan-y;background:#fff}
-.stage-m{position:relative;aspect-ratio:2/1;overflow:hidden;background:#222;color:#fff}
+.stage-m{position:relative;aspect-ratio:16/10;overflow:hidden;background:#222;color:#fff}
 .stage-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .stage-m::after{content:"";position:absolute;inset:0;background:var(--shade)}
-.stage-m .cap{position:absolute;inset:auto 0 0;z-index:1;padding:16px 18px;display:grid;gap:6px}
+.stage-m .cap{position:absolute;inset:auto 0 0;z-index:2;padding:16px 18px;display:grid;gap:6px}
 .stage-m .cap .lbl{font-size:10.5px;opacity:.85}
 .stage-m h3{font-size:clamp(22px,6.2vw,34px);line-height:1.12}
-.stage-m .big{position:absolute;right:18px;top:14px;z-index:1;text-align:right;font-size:34px;line-height:1}
+.stage-m .big{position:absolute;left:18px;top:16px;z-index:2;font-size:40px;line-height:1;font-weight:300}
+.stage-m .big small{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
 .stage-m .big small{display:block;font-size:12px;font-weight:400}
-.stage-m.tl{background:linear-gradient(160deg,#5a1a30,var(--brg) 55%,#2a0a16)}
-.stage-m.tl::after{display:none}
-.tl ol{list-style:none;margin:0;padding:26px 18px 0;display:grid;grid-template-columns:repeat(4,1fr);position:relative;z-index:1}
-.tl ol::before{content:"";position:absolute;left:30px;right:30px;top:31px;height:1px;background:rgba(255,255,255,.25)}
-.tl li{display:grid;gap:10px;justify-items:start;font-size:11.5px;line-height:1.3;opacity:.85;position:relative}
-.tl li::before{content:"";width:11px;height:11px;border:1px solid #fff;background:#3a0f1e}
+.stage-m.tl::before,.stage-m.dark::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.35) 38%,rgba(0,0,0,0) 60%)}
+.tl ol{list-style:none;margin:0;padding:22px 18px 0;display:grid;grid-template-columns:repeat(4,1fr);position:relative;z-index:2}
+.tl ol::before{content:"";position:absolute;left:24px;right:30px;top:27px;height:1px;background:rgba(255,255,255,.45)}
+.tl ol li{font-weight:500;opacity:1;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.tl li{display:grid;gap:10px;justify-items:start;font-size:11px;line-height:1.3;opacity:.85;position:relative}
+.tl li::before{content:"";width:11px;height:11px;border:1px solid #fff;background:rgba(0,0,0,.4)}
 .tl li:last-child::before{background:#fff}
 .stage-b{padding:16px 18px 18px;display:grid;gap:12px}
 .stage-b p{margin:0;color:var(--gra);font-size:14px;line-height:1.5}
 .stage-b ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .stage-b li{display:flex;gap:10px;align-items:center;font-size:13.5px;font-weight:400}
 .stage-b li svg{width:16px;height:16px;color:var(--bur);flex:none}
-.stage-nav{display:flex;gap:8px;margin-top:4px}
-.stage-nav .prev{width:52px;flex:none;border:1px solid var(--lin);display:grid;place-content:center}
-.stage-nav .prev svg{transform:rotate(180deg)}
-.stage-nav .prev[disabled]{opacity:.35;cursor:default}
-.stage-nav .btn{flex:1;justify-content:space-between}
-.stage-nav .btn[disabled]{background:var(--lin);color:var(--gra);cursor:default}
+.stage-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.stage-nav{display:flex;gap:6px;flex:none}
+.stage-nav button{width:44px;height:44px;border:1px solid var(--ink);display:grid;place-content:center;transition:background .2s,color .2s,opacity .2s}
+.stage-nav button:hover{background:var(--ink);color:#fff}
+.stage-nav button:first-child svg{transform:rotate(180deg)}
+.stage-nav button[disabled]{opacity:.25;cursor:default;background:none;color:inherit}
 .anim-n .stage-in{animation:inR .4s}.anim-p .stage-in{animation:inL .4s}
 @keyframes inR{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 @keyframes inL{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.calm{margin-top:64px;display:grid;gap:24px}
-.calm h3{font-size:clamp(30px,7.5vw,48px)}
-.calm ul{list-style:none;margin:0;padding:0;display:grid}
-.calm li{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--lin)}
-.calm li b{font:500 12px/1 Poppins;letter-spacing:.16em;color:var(--bur)}
-@media(min-width:1000px){.prog5 span{display:block}.stage{display:grid;grid-template-columns:1.25fr 1fr;margin-top:28px}.stage-m{aspect-ratio:auto;min-height:440px}.stage-b{padding:40px;align-content:center;gap:18px}.stage-b p{font-size:16px}.calm{grid-template-columns:1fr 1.2fr auto;align-items:center;gap:48px}.calm ul{grid-template-columns:repeat(3,1fr);gap:24px}.calm li{display:grid;gap:12px;border-top:1px solid var(--bur)}}
+@media(min-width:1000px){.prog5 span{display:block}.stage{display:grid;grid-template-columns:1.25fr 1fr;margin-top:28px}.stage-m{aspect-ratio:auto;min-height:440px}.stage-b{padding:40px;align-content:center;gap:18px}.stage-b p{font-size:16px}}
 </style>
 <section class="sec etapy" id="etapy">
  <div class="wrap">
   <div class="sec-h"><span class="lbl"><b>03</b>Wykończenie pod klucz</span><h2>Od projektu po klucze.</h2><p>Bierzemy na siebie cały proces. Ty podejmujesz decyzje – my pilnujemy reszty.</p></div>
   <div class="prog5" role="tablist" id="tabs" aria-label="Etapy"></div>
   <div class="stage" id="stage" role="tabpanel"></div>
-  <div class="calm"><h3>Spokój jest częścią umowy.</h3><ul><li><b>01</b>Cena ustalona przed startem prac</li><li><b>02</b>Harmonogram zapisany w umowie</li><li><b>03</b>2 lata gwarancji na prace wykończeniowe</li></ul><a class="btn btn-s" href="#programy">Porównaj programy <svg class="arrow"><use href="#i-arr"/></svg></a></div>
+ </div>
+</section>
+
+<!-- SPOKÓJ – poza brandbookiem: szałwiowa zieleń, powolny „oddech” -->
+<style>
+.calm{position:relative;overflow:hidden;background:linear-gradient(180deg,#E9EEE7 0%,#DCE5DA 100%);color:#22302A;padding:84px 0 76px}
+.breath{position:absolute;left:50%;top:150px;width:560px;height:560px;margin-left:-280px;pointer-events:none}
+.breath i{position:absolute;inset:0;border:1px solid rgba(46,74,60,.38);border-radius:50%;animation:breath 9s ease-in-out infinite}
+.breath i:nth-child(2){inset:70px;animation-delay:-3s;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 70%)}
+.breath i:nth-child(3){inset:140px;animation-delay:-6s}
+@keyframes breath{0%,100%{transform:scale(.86);opacity:.55}50%{transform:scale(1.06);opacity:1}}
+.calm .wrap{position:relative}
+.calm .lbl{color:#4F6B5C}
+.calm h2{font-size:clamp(34px,9vw,64px);margin:16px 0 18px;max-width:9em}
+.calm-lead{margin:0;font-size:17px;line-height:1.55;max-width:28em;color:#3A4A42}
+.calm-hint{display:flex;align-items:center;gap:12px;margin:26px 0 40px;font-size:13px;color:#4F6B5C}
+.calm-hint span{width:10px;height:10px;border-radius:50%;background:#7FA08C;animation:breath 9s ease-in-out infinite}
+.calm ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.calm li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;background:rgba(255,255,255,.62);backdrop-filter:blur(6px);padding:18px;opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+.calm li.in{opacity:1;transform:none}
+.calm li svg{width:44px;height:44px;color:#4F6B5C}
+.calm li b{display:block;font-weight:500;font-size:16px;margin-bottom:2px}
+.calm li span{font-size:14px;color:#4A5A52;line-height:1.5}
+.calm-cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.calm-cta .btn{border-color:#22302A}
+.calm-cta small{font-size:13px;color:#4F6B5C}
+@media(min-width:1000px){.calm{padding:140px 0}.breath{left:auto;right:-80px;top:50%;margin:-380px 0 0;width:760px;height:760px}.calm-top{max-width:560px}.calm ul{grid-template-columns:repeat(3,1fr);gap:14px}.calm li{grid-template-columns:1fr;padding:26px}}
+</style>
+<section class="calm" id="spokoj">
+ <div class="breath" aria-hidden="true"><i></i><i></i><i></i></div>
+ <div class="wrap">
+  <div class="calm-top">
+   <span class="lbl">Bez niespodzianek</span>
+   <h2>Spokój jest częścią umowy.</h2>
+   <p class="calm-lead">Wykończenie to dziesiątki decyzji. Te, które stresują najbardziej – ile zapłacisz, kiedy się wprowadzisz i kto za to odpowiada – zamykamy, zanim ruszą prace.</p>
+   <p class="calm-hint"><span></span>Tak wygląda współpraca, w której nie musisz wszystkiego pilnować.</p>
+  </div>
+  <ul id="calmList">
+   <li><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="9" y="6" width="26" height="32"/><path d="M15 14h14M15 20h14M15 26h8"/><circle cx="30" cy="32" r="6" fill="#E9EEE7"/><path d="m27.5 32 1.8 1.8 3.4-3.6"/></svg><div><b>Znasz cenę przed startem</b><span>Kwotę ustalamy przed rozpoczęciem prac i wpisujemy do umowy.</span></div></li>
+   <li><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="7" y="10" width="30" height="27"/><path d="M7 17h30M14 6v8M30 6v8"/><path d="M14 24h4M22 24h4M14 30h4M22 30h4M30 24h0"/></svg><div><b>Wiesz, kiedy się wprowadzisz</b><span>Harmonogram realizacji zapisujemy w umowie.</span></div></li>
+   <li><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="22" cy="15" r="7"/><path d="M9 38c1.5-7 6.5-11 13-11s11.5 4 13 11"/></svg><div><b>Jedna osoba pilnuje wszystkiego</b><span>Koordynator prowadzi ekipy i dostawy, pilnuje jakości i terminów.</span></div></li>
+   <li><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 20 22 8l16 12v17H6Z"/><path d="M17 37V26h10v11"/></svg><div><b>Materiały widzisz na żywo</b><span>Wybierasz w 3 showroomach – ponad 2 100 m² gotowych aranżacji.</span></div></li>
+   <li><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M22 6 35 11v10c0 8-5.5 14-13 17-7.5-3-13-9-13-17V11Z"/><path d="m16.5 22 4 4 7-8"/></svg><div><b>2 lata gwarancji</b><span>Na prace wykończeniowe – także po odbiorze kluczy.</span></div></li>
+   <li><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="6" y="12" width="32" height="21"/><path d="M6 18h32"/><circle cx="31" cy="27" r="2.5"/></svg><div><b>Płacisz w ratach, jeśli chcesz</b><span>Raty na wykończenie do 50 000 zł, od 2 do 60 rat.</span></div></li>
+  </ul>
+  <div class="calm-cta"><a class="btn btn-s" href="#programy">Porównaj programy <svg class="arrow"><use href="#i-arr"/></svg></a><small>Wszystko powyżej obowiązuje w każdym programie.</small></div>
  </div>
 </section>
 
@@ -235,7 +276,7 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 .all{margin-top:36px;display:grid;gap:14px}
 .all .btn{width:100%}
 .book{display:flex;align-items:center;gap:18px;padding:18px;background:var(--off);text-decoration:none}
-.book i{flex:none;width:58px;height:74px;background:var(--bur);box-shadow:4px 4px 0 var(--cha);display:grid;place-content:center}
+.book i{flex:none;width:58px;height:74px;background:linear-gradient(150deg,#5a1a30,var(--brg));box-shadow:4px 4px 0 var(--cha);display:grid;place-content:center}
 .book i::after{content:"";width:22px;height:25px;background:var(--cha);-webkit-mask:url(img/sygnet.svg) center/contain no-repeat;mask:url(img/sygnet.svg) center/contain no-repeat}
 .book div{display:grid;gap:2px;flex:1}
 .book strong{font-weight:500}
@@ -399,7 +440,7 @@ form .btn{width:100%}
 
 <!-- 07 STOPKA – czarna, logotyp biały -->
 <style>
-.ft{background:var(--blk);color:#fff;padding-top:56px;overflow:hidden}
+.ft{background:linear-gradient(180deg,#0E0E0E 0%,#140b0e 45%,#2a0b17 85%,#3a0f1f 100%);color:#fff;padding-top:56px;overflow:hidden}
 .ft-cols{display:grid}
 .ft details{border-bottom:1px solid rgba(255,255,255,.14)}
 .ft summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:58px;font-size:17px;font-weight:400;cursor:pointer}
@@ -483,23 +524,29 @@ const st=[
  {n:'Projekt',h:'Projekt z architektem',p:'Dedykowany architekt prowadzi Cię od układu funkcjonalnego po wizualizacje 3D.',c:['Dedykowany architekt','Wizualizacje 3D','Zabudowy na wymiar'],img:'etap-projekt'},
  {n:'Materiały',h:'Materiały, które dotkniesz',p:'Wybierasz w showroomie i w katalogu Deer Connect – ponad 5 000 produktów polskich i zagranicznych producentów.',c:['3 showroomy, ponad 2 100 m²','Katalog Deer Connect i moodboardy','Skanowanie produktów w showroomie'],img:'etap-materialy'},
  {n:'Realizacja',h:'Realizacja pod nadzorem',p:'Prace wykonują wykwalifikowani fachowcy, a koordynator pilnuje jakości i terminów.',c:['Koordynator prac','Ponad 400 branżystów','Nadzór na każdym etapie'],img:'etap-realizacja'},
- {n:'Logistyka',h:'Logistyka po naszej stronie',p:'Zamówienia, dostawy i kolejność prac układamy w jeden harmonogram, który zapisujemy w umowie.',c:['Harmonogram w umowie','Dostawy materiałów','Pełna logistyka i nadzór'],tl:1},
+ {n:'Logistyka',h:'Logistyka po naszej stronie',p:'Zamówienia, dostawy i kolejność prac układamy w jeden harmonogram, który zapisujemy w umowie.',c:['Harmonogram w umowie','Dostawy materiałów','Pełna logistyka i nadzór'],tl:1,img:'ekspertka'},
  {n:'Klucze',h:'Odbierasz gotowe wnętrze',p:'Wprowadzasz się do skończonego domu. Na prace wykończeniowe dajemy 2 lata gwarancji.',c:['Gotowe do zamieszkania','2 lata gwarancji','Cena i termin w umowie'],img:'etap-gwarancja',big:1}];
 const tabs=$('#tabs'),stage=$('#stage');let si=0;
 tabs.innerHTML=st.map((s,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===0}" aria-label="Etap 0${i+1}: ${s.n}"><i></i><small>0${i+1}</small><span>${s.n}</span></button>`).join('');
 const media=(s,i)=>{const cap=`<div class="cap"><span class="lbl">Etap 0${i+1} / 05 · ${s.n}</span><h3>${s.h}</h3></div>`;
- if(s.tl)return `<div class="stage-m tl"><ol><li>Zamówienia</li><li>Dostawy</li><li>Prace</li><li>Odbiór kluczy</li></ol>${cap}</div>`;
- return `<div class="stage-m"><img src="img/${s.img}.jpg" alt="">${s.big?'<div class="big">2 lata<small>gwarancji</small></div>':''}${cap}</div>`};
+ if(s.tl)return `<div class="stage-m tl"><img src="img/${s.img}.jpg" alt=""><ol><li>Zamówienia</li><li>Dostawy</li><li>Prace</li><li>Odbiór kluczy</li></ol>${cap}</div>`;
+ return `<div class="stage-m${s.big?' dark':''}"><img src="img/${s.img}.jpg" alt="">${s.big?'<div class="big">2 lata<small>gwarancji</small></div>':''}${cap}</div>`};
 const showStage=(i,dir)=>{si=Math.max(0,Math.min(st.length-1,i));const s=st[si];
  [...tabs.children].forEach((t,k)=>{t.setAttribute('aria-selected',k===si);t.classList.toggle('done',k<si)});
  stage.setAttribute('aria-labelledby','tab'+si);stage.className='stage'+(dir>0?' anim-n':dir<0?' anim-p':'');
- stage.innerHTML=`<div class="stage-in" style="display:contents">${media(s,si)}<div class="stage-b"><p>${s.p}</p><ul>${s.c.map(c=>`<li>${chk}${c}</li>`).join('')}</ul><div class="stage-nav"><button class="prev" data-s="-1" aria-label="Poprzedni etap" ${si?'':'disabled'}>${arr}</button><button class="btn btn-p" data-s="1" ${si===4?'disabled':''}>${si===4?'Ostatni etap':'Dalej: '+st[si+1].n} ${si===4?'':arr}</button></div></div></div>`;
+ stage.innerHTML=`<div class="stage-in" style="display:contents">${media(s,si)}<div class="stage-b"><p>${s.p}</p><div class="stage-row"><ul>${s.c.map(c=>`<li>${chk}${c}</li>`).join('')}</ul><div class="stage-nav"><button data-s="-1" aria-label="Poprzedni etap" ${si?'':'disabled'}>${arr}</button><button data-s="1" aria-label="${si===4?'Ostatni etap':'Następny etap: '+st[si+1].n}" ${si===4?'disabled':''}>${arr}</button></div></div></div></div>`;
  [...stage.querySelectorAll('.stage-m,.stage-b')].forEach(el=>el.classList.add('stage-in'))};
 tabs.onclick=e=>{const t=e.target.closest('button');if(t){const k=[...tabs.children].indexOf(t);showStage(k,k-si)}};
 tabs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){showStage(si+1,1);tabs.children[si].focus()}if(e.key==='ArrowLeft'){showStage(si-1,-1);tabs.children[si].focus()}});
 stage.onclick=e=>{const b=e.target.closest('[data-s]');if(b&&!b.disabled)showStage(si+ +b.dataset.s,+b.dataset.s)};
 let sx=null;stage.addEventListener('pointerdown',e=>{sx=e.clientX});stage.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>50){if(d<0&&si<4)showStage(si+1,1);if(d>0&&si>0)showStage(si-1,-1)}});
 showStage(0,0);
+
+/* spokój – punkty pojawiają się po kolei */
+const cl=[...document.querySelectorAll('#calmList li')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const i=cl.indexOf(en.target);setTimeout(()=>en.target.classList.add('in'),(i%3)*160);io.unobserve(en.target)}}),{threshold:.25});
+cl.forEach(li=>io.observe(li));
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)cl.forEach(li=>li.classList.add('in'));
 
 /* realizacje */
 const rz=[['sypialnia','Wnętrze w kolorze wina','Japandi, w którym bordo gra pierwsze skrzypce.'],['salon','Modern Organic na Żoliborzu','Apartament w beżach i orzechu.'],['etap-logistyka','63 m² w drewnie i zieleni','Szałwiowa kuchnia i zabudowy na wymiar.'],['jadalnia','Japandi w dębie i mikrocemencie','Kuchnia, jadalnia i salon w jednej przestrzeni.']];
