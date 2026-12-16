@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redesign Deer Design 2027 – strona główna</title>
+<meta name="claude:search" content="Klikalny prototyp nowej strony głównej firmy wykończeniowej: film w tle, slider programów pod klucz, pięć etapów pracy pokazywanych po jednym, realizacje, wybór showroomu i formularz kontaktowy. Ciepła, minimalistyczna estetyka z burgundem i szampańskim akcentem, mobile first. Makieta strony www, landing page, prototyp UX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@1&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bur:#471224;--bur2:#2E0B17;--cha:#C9A686;--off:#F6F6F6;--ink:#111;--gra:#4D4D4D;--lin:#E2DEDA;--g:20px;--max:1240px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#fff;color:var(--ink);font:300 16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--g)}
+.lbl{font:500 12px/1 Poppins;letter-spacing:.22em;text-transform:uppercase}
+.lbl b{font-weight:500;color:var(--cha);margin-right:10px}
+.serif{font-family:"DM Serif Display",serif;font-style:italic;font-weight:400;letter-spacing:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 26px;border-radius:999px;font:500 14px/1 Poppins;letter-spacing:.02em;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.btn-p{background:var(--bur);color:#fff}.btn-p:hover{background:var(--bur2)}
+.btn-s{border:1px solid currentColor}.btn-s:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.arrow{width:18px;height:18px;flex:none}
+.sec{padding:88px 0}
+.sec-h{display:grid;gap:18px;margin-bottom:40px}
+.sec-h h2{font-size:clamp(34px,8.6vw,60px)}
+.sec-h p{margin:0;color:var(--gra);max-width:34em}
+:focus-visible{outline:2px solid var(--cha);outline-offset:3px}
+@media(min-width:1000px){:root{--g:48px}.sec{padding:128px 0}.sec-h{grid-template-columns:1fr 1fr;align-items:end;margin-bottom:56px}.sec-h .lbl{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-arr" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.1 2A17 17 0 0 1 4.5 5.6a2 2 0 0 1 2.1-2.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/></symbol></defs></svg>
+
+<!-- NAGŁÓWEK -->
+<style>
+.hd{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .3s,color .3s,box-shadow .3s}
+.hd.on{background:rgba(255,255,255,.96);color:var(--bur);box-shadow:0 1px 0 var(--lin);backdrop-filter:blur(10px)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.sygnet{display:block;width:28px;height:32px;background:currentColor;-webkit-mask:url(img/sygnet.svg) center/contain no-repeat;mask:url(img/sygnet.svg) center/contain no-repeat}
+.hd-r{display:flex;align-items:center;gap:6px}
+.hd-cta{min-height:40px;padding:0 18px;font-size:13px;border:1px solid currentColor}
+.hd.on .hd-cta{background:var(--bur);color:#fff;border-color:var(--bur)}
+.burger{width:44px;height:44px;display:grid;place-content:center;gap:6px}
+.burger i{display:block;width:22px;height:1.5px;background:currentColor}
+.hd-nav{display:none}
+@media(min-width:1000px){.hd .wrap{height:76px}.hd-nav{display:flex;gap:34px;font-size:14px;font-weight:400}.hd-nav a{text-decoration:none;opacity:.9}.hd-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}.burger{display:none}.hd-cta{min-height:44px;padding:0 22px}}
+.menu{position:fixed;inset:0;z-index:60;background:#fff;color:var(--ink);display:flex;flex-direction:column;padding:0 var(--g) 32px;transform:translateY(-100%);transition:transform .45s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.menu.open{transform:none;visibility:visible}
+.menu-top{display:flex;justify-content:space-between;align-items:center;height:64px;color:var(--bur)}
+.menu-x{width:44px;height:44px;display:grid;place-content:center;font-size:30px;font-weight:200;line-height:1}
+.menu nav{display:grid;margin-top:28px;border-top:1px solid var(--lin)}
+.menu nav a{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--lin);font-size:26px;text-decoration:none}
+.menu nav a span{font:500 11px/1 Poppins;letter-spacing:.2em;color:var(--cha)}
+.menu-b{margin-top:auto;display:grid;gap:14px}
+.menu-b p{margin:0;font-size:14px;color:var(--gra)}
+</style>
+<header class="hd" id="hd">
+ <div class="wrap">
+  <a href="#top" aria-label="Deer Design – strona główna"><span class="sygnet"></span></a>
+  <nav class="hd-nav" aria-label="Główna"><a href="#programy">Oferta</a><a href="#realizacje">Realizacje</a><a href="#etapy">Jak pracujemy</a><a href="#showroomy">Showroomy</a><a href="#kontakt">Kontakt</a></nav>
+  <div class="hd-r"><a class="btn hd-cta" href="#kontakt">Umów</a><button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false"><i></i><i></i></button></div>
+ </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+ <div class="menu-top"><span class="sygnet"></span><button class="menu-x" id="menuX" aria-label="Zamknij menu">×</button></div>
+ <nav aria-label="Menu mobilne">
+  <a href="#programy">Oferta <span>3 programy</span></a><a href="#realizacje">Realizacje</a><a href="#etapy">Jak pracujemy <span>5 etapów</span></a><a href="#showroomy">Showroomy <span>3 miasta</span></a><a href="#kontakt">Kontakt</a>
+ </nav>
+ <div class="menu-b"><p>Raty na wykończenie do 50 000 zł · 2–60 rat</p><a class="btn btn-p" href="#kontakt">Umów spotkanie w showroomie <svg class="arrow"><use href="#i-arr"/></svg></a><a class="btn btn-s" href="tel:+48883555647"><svg class="arrow"><use href="#i-tel"/></svg>883 555 647</a></div>
+</div>
+
+<main id="top">
+<!-- 01 HERO -->
+<style>
+.hero{position:relative;height:100vh;height:100svh;min-height:520px;color:#fff;overflow:hidden;background:#1b1214}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,8,12,.45) 0,rgba(20,8,12,0) 22%,rgba(20,8,12,0) 42%,rgba(40,10,22,.72) 78%,rgba(30,8,16,.9) 100%)}
+.hero-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--g)}
+.hero-c{display:grid;gap:16px;max-width:var(--max);width:100%;margin:0 auto 26px}
+.hero h1{font-size:clamp(31px,8.4vw,72px);line-height:1.06;max-width:12.5em}
+.hero h1 .serif{color:var(--cha)}
+.hero p{margin:0;font-size:15px;max-width:30em;opacity:.88}
+.hero-a{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:6px}
+.hero-link{display:inline-flex;align-items:center;gap:12px;font:500 14px/1 Poppins;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.5)}
+.hero-link:hover{border-color:var(--cha)}
+.pause{display:inline-flex;align-items:center;gap:8px;font:500 11px/1 Poppins;letter-spacing:.18em;text-transform:uppercase;opacity:.8;min-height:44px}
+.logo-cut{max-width:var(--max);width:100%;margin:0 auto;aspect-ratio:972/134;background:currentColor;-webkit-mask:url(img/logotyp.svg) center/100% 100% no-repeat;mask:url(img/logotyp.svg) center/100% 100% no-repeat}
+@media(max-height:600px){.hero p{display:none}.hero h1{font-size:27px}}
+@media(min-width:1000px){.hero-c{grid-template-columns:1.3fr 1fr;align-items:end;gap:20px 48px;margin-bottom:40px}.hero h1{grid-row:1/3}.hero-a{justify-content:flex-start;gap:36px}}
+</style>
+<section class="hero" aria-label="Wnętrza pod klucz">
+ <img class="poster" src="img/film-poster.jpg" alt="">
+ <video id="heroVid" src="video/hero.webm" poster="img/film-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+ <div class="hero-in">
+  <div class="hero-c">
+   <span class="lbl">Wnętrza pod klucz · od 10 lat</span>
+   <h1>Dom, w którym od pierwszego dnia jesteś <span class="serif">u siebie.</span></h1>
+   <div>
+    <p>Projekt, materiały i realizacja w jednych rękach – z ceną i terminem w umowie.</p>
+    <div class="hero-a"><a class="hero-link" href="#kontakt">Umów spotkanie w showroomie <svg class="arrow"><use href="#i-arr"/></svg></a><button class="pause" id="pause" aria-pressed="false">❙❙ Pauza</button></div>
+   </div>
+  </div>
+  <div class="logo-cut" role="img" aria-label="Deer Design"></div>
+ </div>
+</section>
+
+<!-- 02 PROGRAMY -->
+<style>
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--g);scroll-padding:0 var(--g)}
+.rail::-webkit-scrollbar{display:none}
+.prog{position:relative;flex:0 0 80%;aspect-ratio:312/500;scroll-snap-align:start;color:#fff;overflow:hidden;border-radius:2px;display:flex;flex-direction:column;justify-content:space-between;padding:24px;text-decoration:none}
+.prog img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.prog:hover img{transform:scale(1.04)}
+.prog::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(30,8,16,.85))}
+.prog>*{position:relative;z-index:2}
+.prog-n{font:500 12px/1 Poppins;letter-spacing:.2em;color:var(--cha)}
+.prog h3{font-size:clamp(40px,11vw,60px);line-height:1}
+.prog h3 .serif{font-size:.62em;color:var(--cha);margin-left:6px}
+.prog p{margin:10px 0 18px;font-size:14px;opacity:.9;max-width:22em}
+.prog-f{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.3);padding-top:16px;font-size:14px}
+.prog-f strong{font-weight:500}
+.prog-f span{display:inline-flex;gap:8px;align-items:center}
+.rail-ctl{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px}
+.ind{display:flex;align-items:center;gap:14px;font:500 13px/1 Poppins;letter-spacing:.12em}
+.ind-bar{width:96px;height:1px;background:var(--lin);position:relative}
+.ind-bar i{position:absolute;inset:0 auto 0 0;width:33.4%;background:var(--bur);transition:left .3s;left:0}
+.navs{display:flex;gap:8px}
+.navs button{width:48px;height:48px;border:1px solid var(--lin);border-radius:50%;display:grid;place-content:center;transition:border-color .2s}
+.navs button:hover{border-color:var(--ink)}
+.navs .prev svg{transform:rotate(180deg)}
+.more{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-weight:500;font-size:14px;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:6px}
+@media(min-width:1000px){.rail{max-width:var(--max);margin:0 auto;gap:16px}.prog{flex:1 1 0;aspect-ratio:auto;height:620px;padding:32px}.rail-ctl .navs{display:none}}
+</style>
+<section class="sec" id="programy">
+ <div class="wrap sec-h"><span class="lbl"><b>02</b>Programy pod klucz</span><h2>Trzy drogi do gotowego domu.</h2><p>Projekt, materiały, koordynacja prac i 2 lata gwarancji – w każdym programie.</p></div>
+ <div class="rail" id="progRail" tabindex="0" aria-label="Programy – przewiń w bok"></div>
+ <div class="wrap"><div class="rail-ctl"><div class="ind"><span id="progNum">01 / 03</span><span class="ind-bar"><i id="progBar"></i></span></div><div class="navs"><button class="prev" data-rail="progRail" data-dir="-1" aria-label="Poprzedni program"><svg class="arrow"><use href="#i-arr"/></svg></button><button data-rail="progRail" data-dir="1" aria-label="Następny program"><svg class="arrow"><use href="#i-arr"/></svg></button></div></div>
+ <a class="more" href="#" data-next="Katalog Deer Connect – ponad 5 000 produktów">Katalog Deer Connect <svg class="arrow"><use href="#i-arr"/></svg></a></div>
+</section>
+
+<!-- 03 ETAPY -->
+<style>
+.etapy{background:var(--off)}
+.tabs{display:flex;gap:0;position:relative;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--lin);margin:0 calc(var(--g)*-1);padding:0 var(--g)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;display:grid;gap:6px;justify-items:start;padding:12px 16px 14px 0;min-width:76px;color:#9a948f;border-bottom:2px solid transparent;margin-bottom:-1px;text-align:left;transition:color .2s,border-color .2s}
+.tab small{font:500 11px/1 Poppins;letter-spacing:.16em}
+.tab span{font-size:14px;font-weight:400}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--bur)}
+.tab[aria-selected=true] small{color:var(--bur)}
+.stage{display:grid;gap:24px;padding-top:24px;touch-action:pan-y}
+.stage-m{position:relative;aspect-ratio:4/5;overflow:hidden;background:#ddd;border-radius:2px}
+.stage-m img{width:100%;height:100%;object-fit:cover;animation:fade .5s}
+.stage-big{position:absolute;left:20px;bottom:20px;color:#fff;font-size:56px;line-height:1;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.stage-big small{display:block;font-size:15px;font-weight:400}
+.stage-m.tl{background:linear-gradient(160deg,#5a1a30,var(--bur) 55%,#2a0a16);color:#fff;padding:28px 24px;display:flex;flex-direction:column}
+.tl h4{margin:0 0 4px;font-weight:300;font-size:26px;line-height:1.15}
+.tl h4 .serif{color:var(--cha)}
+.tl ol{list-style:none;margin:auto 0 0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:18px 1fr;gap:14px;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.15);font-size:15px}
+.tl li::before{content:"";width:10px;height:10px;border-radius:50%;border:1px solid var(--cha);justify-self:center}
+.tl li:last-child::before{background:var(--cha)}
+.tl p{margin:16px 0 0;font-size:13px;opacity:.75}
+.stage-t{display:grid;gap:14px;align-content:start;animation:fade .5s}
+.stage-t .lbl{color:var(--bur)}
+.stage-t h3{font-size:clamp(30px,7.5vw,46px)}
+.stage-t p{margin:0;color:var(--gra)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{border:1px solid var(--lin);background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:400}
+.stage-nav{display:flex;align-items:center;justify-content:space-between;margin-top:12px;border-top:1px solid var(--lin);padding-top:18px}
+.stage-nav .next{display:inline-flex;gap:10px;align-items:center;font-weight:500;font-size:14px;min-height:44px}
+.stage-nav .next[disabled]{opacity:.4;cursor:default}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.calm{margin-top:72px;display:grid;gap:28px}
+.calm h3{font-size:clamp(30px,7.5vw,48px)}
+.calm ul{list-style:none;margin:0;padding:0;display:grid}
+.calm li{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--lin)}
+.calm li b{font:500 12px/1 Poppins;letter-spacing:.16em;color:var(--cha)}
+@media(min-width:1000px){.tabs{margin:0;padding:0}.tab{flex:1}.stage{grid-template-columns:1.1fr 1fr;gap:64px;padding-top:40px;align-items:center}.stage-m{aspect-ratio:5/4}.calm{grid-template-columns:1fr 1.2fr auto;align-items:center;gap:48px}.calm ul{grid-template-columns:repeat(3,1fr);gap:24px}.calm li{display:grid;gap:12px;border-top:1px solid var(--bur)}}
+</style>
+<section class="sec etapy" id="etapy">
+ <div class="wrap">
+  <div class="sec-h" style="padding:0"><span class="lbl"><b>03</b>Wykończenie pod klucz</span><h2>Od projektu po klucze.</h2><p>Bierzemy na siebie cały proces. Ty podejmujesz decyzje – my pilnujemy reszty.</p></div>
+  <div class="tabs" role="tablist" id="tabs" aria-label="Etapy"></div>
+  <div class="stage" id="stage" role="tabpanel"></div>
+  <div class="calm"><h3>Spokój jest częścią umowy.</h3><ul><li><b>01</b>Cena ustalona przed startem prac</li><li><b>02</b>Harmonogram zapisany w umowie</li><li><b>03</b>2 lata gwarancji na prace wykończeniowe</li></ul><a class="btn btn-s" href="#programy">Porównaj programy <svg class="arrow"><use href="#i-arr"/></svg></a></div>
+ </div>
+</section>
+
+<!-- 04 REALIZACJE -->
+<style>
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--g)*-1) 24px;padding:0 var(--g)}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;border:1px solid var(--lin);border-radius:999px;padding:0 16px;min-height:40px;font-size:13px;font-weight:400}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rz{display:grid;gap:12px}
+.rz a{text-decoration:none;display:grid;gap:12px}
+.rz figure{margin:0;position:relative;overflow:hidden;aspect-ratio:1;background:#eee;border-radius:2px}
+.rz figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.rz a:hover figure img{transform:scale(1.04)}
+.rz h3{font-size:16px;font-weight:400;line-height:1.3}
+.rz p{margin:-6px 0 0;font-size:13px;color:var(--gra)}
+.feat figure{aspect-ratio:4/5}
+.feat .cap{position:absolute;inset:auto 0 0;padding:24px 20px;color:#fff;background:linear-gradient(180deg,transparent,rgba(30,8,16,.85));display:grid;gap:8px}
+.feat .cap h3{font-size:clamp(24px,6.4vw,34px);font-weight:300;line-height:1.15}
+.feat .cap p{color:#fff;opacity:.85;margin:0}
+.feat .cap span{display:inline-flex;gap:10px;align-items:center;font-weight:500;font-size:14px;margin-top:6px}
+.badge{position:absolute;top:16px;left:16px;z-index:1;display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.92);color:var(--bur);border-radius:999px;padding:7px 12px 7px 9px;font:500 11px/1 Poppins;letter-spacing:.14em;text-transform:uppercase}
+.badge svg{width:14px;height:14px}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
+.all{margin-top:36px;display:grid;gap:14px}
+.all .btn{width:100%}
+.book{display:flex;align-items:center;gap:18px;padding:18px;background:var(--off);text-decoration:none;border-radius:2px}
+.book i{flex:none;width:58px;height:74px;background:linear-gradient(150deg,#5a1a30,var(--bur));box-shadow:4px 4px 0 var(--cha);display:grid;place-content:center}
+.book i::after{content:"";width:22px;height:25px;background:var(--cha);-webkit-mask:url(img/sygnet.svg) center/contain no-repeat;mask:url(img/sygnet.svg) center/contain no-repeat}
+.book div{display:grid;gap:2px;flex:1}
+.book strong{font-weight:500}
+.book small{color:var(--gra);font-size:13px}
+.book span{font-weight:500;font-size:14px;display:inline-flex;gap:8px;align-items:center}
+.nums{margin-top:72px}
+.nums .lbl{color:var(--gra)}
+.nums ul{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr}
+.nums li{padding:22px 12px 22px 0;border-top:1px solid var(--lin);display:grid;gap:6px;align-content:start}
+.nums strong{font-weight:300;font-size:clamp(36px,10vw,64px);line-height:1;color:var(--bur)}
+.nums span{font-size:13px;color:var(--gra);max-width:16em}
+.hide{display:none!important}
+@media(min-width:1000px){.rz{grid-template-columns:1.15fr 1fr;gap:16px}.feat figure{aspect-ratio:auto;height:100%;min-height:640px}.grid4{gap:28px 16px}.grid4 figure{aspect-ratio:4/3}.all{grid-template-columns:auto 1fr;align-items:center;gap:24px}.all .btn{width:auto}.book{max-width:480px;justify-self:end}.nums ul{grid-template-columns:repeat(4,1fr)}}
+</style>
+<section class="sec" id="realizacje">
+ <div class="wrap">
+  <div class="sec-h" style="padding:0"><span class="lbl"><b>04</b>Realizacje</span><h2>Wnętrza, które już oddaliśmy.</h2><p>Zobacz efekty pracy całego zespołu Deer Design. Twoje wnętrze może być jednym z nich.</p></div>
+  <div class="filters" id="filters" role="group" aria-label="Filtruj realizacje"></div>
+  <div class="rz">
+   <a class="feat" href="#" data-next="Realizacja: Mid-century modern na Pradze (z wideo)" data-tags="wideo">
+    <figure><span class="badge"><svg><use href="#i-play"/></svg>Wideo</span><img src="img/praga-kuchnia.jpg" alt="Kuchnia z jadalnią w mieszkaniu na Pradze" loading="lazy">
+     <div class="cap"><span class="lbl" style="font-size:11px">Warszawa, Praga · 68 m²</span><h3>Mid-century modern na warszawskiej Pradze</h3><p>68-metrowe mieszkanie pełne koloru i designerskich detali.</p><span>Zobacz realizację i wideo <svg class="arrow"><use href="#i-arr"/></svg></span></div></figure>
+   </a>
+   <div class="grid4" id="grid4"></div>
+  </div>
+  <p id="rzEmpty" class="hide" style="color:var(--gra);font-size:14px">W prototypie filtr pokazuje przykładowe realizacje. Pełna lista – na stronie Realizacje (kolejny etap).</p>
+  <div class="all">
+   <a class="btn btn-p" href="#" data-next="Strona Realizacje – wszystkie projekty z filtrami">Zobacz wszystkie realizacje <svg class="arrow"><use href="#i-arr"/></svg></a>
+   <a class="book" href="#" data-next="Deer Book – katalog realizacji do pobrania"><i></i><div><strong>Deer Book</strong><small>Nasz katalog realizacji do pobrania</small></div><span>Pobierz <svg class="arrow"><use href="#i-arr"/></svg></span></a>
+  </div>
+  <div class="nums"><span class="lbl">10 lat w liczbach</span><ul>
+   <li><strong>5 000+</strong><span>wykończonych projektów od początku działalności</span></li>
+   <li><strong>350 000</strong><span>m² zaprojektowanych i wykończonych wnętrz</span></li>
+   <li><strong>180+</strong><span>architektów, koordynatorów i managerów</span></li>
+   <li><strong>3</strong><span>showroomy, ponad 2 100 m²</span></li>
+  </ul></div>
+ </div>
+</section>
+
+<!-- 05 SHOWROOMY -->
+<style>
+.show{position:relative;color:#fff;min-height:760px;display:flex;flex-direction:column;overflow:hidden;background:#2a1a1e}
+.show>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.show::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,8,12,.6),rgba(20,8,12,.1) 35%,rgba(20,8,12,.2) 55%,rgba(30,8,16,.9))}
+.show .wrap{position:relative;z-index:1;width:100%;flex:1;display:flex;flex-direction:column;padding-top:72px;padding-bottom:40px}
+.show h2{font-size:clamp(34px,8.6vw,60px);margin-top:16px}
+.city{display:flex;gap:22px;margin-top:22px}
+.city button{font-size:15px;font-weight:400;padding:8px 0;opacity:.6;border-bottom:1px solid transparent;min-height:44px}
+.city button[aria-selected=true]{opacity:1;border-color:var(--cha)}
+.show-i{margin-top:auto;display:grid;gap:12px;animation:fade .5s}
+.show-i .lbl{color:var(--cha);font-size:11px}
+.show-i p{margin:0;font-size:17px;max-width:24em}
+.show-i address{font-style:normal;display:flex;gap:8px;align-items:center;font-size:14px;opacity:.85}
+.show-i address svg{width:18px;height:18px;flex:none}
+.show-i .btn{margin-top:10px;background:#fff;color:var(--bur)}
+.show-i .btn:hover{background:var(--cha);color:var(--ink)}
+.show-i .on{font-size:14px;font-weight:500;text-decoration:none;opacity:.9;padding:8px 0}
+@media(min-width:1000px){.show{min-height:820px}.show .wrap{padding-top:120px;padding-bottom:72px}.show-i{grid-template-columns:1fr auto;align-items:end;column-gap:48px}.show-i>*{grid-column:1}.show-i .acts{grid-column:2;grid-row:1/5;display:grid;gap:8px;justify-items:center}}
+</style>
+<section class="show" id="showroomy">
+ <img id="showImg" src="img/showroom-1.jpg" alt="Wnętrze showroomu Deer Design">
+ <div class="wrap">
+  <span class="lbl"><b>05</b>Showroomy</span>
+  <h2>Spotkajmy się w showroomie.</h2>
+  <div class="city" role="tablist" id="city" aria-label="Wybierz showroom"></div>
+  <div class="show-i" id="showInfo"></div>
+ </div>
+</section>
+
+<!-- 06 KONTAKT -->
+<style>
+.kontakt{background:var(--off)}
+.k{display:grid;gap:36px}
+.k-v{position:relative;aspect-ratio:1;overflow:hidden;background:#ddd;border-radius:2px}
+.k-v video,.k-v img{width:100%;height:100%;object-fit:cover}
+.k-v button{position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.92);color:var(--bur);border-radius:999px;padding:0 14px;min-height:40px;font:500 12px/1 Poppins;letter-spacing:.06em;display:inline-flex;gap:8px;align-items:center}
+.k-h{display:grid;gap:16px}
+.k-h h2{font-size:clamp(34px,8.6vw,56px)}
+.k-h p{margin:0;color:var(--gra)}
+.k-q{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.k-q .btn{min-height:46px}
+.k-q a.tel{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-weight:500;padding:0 8px;min-height:46px}
+.k-q svg{width:18px;height:18px}
+form{display:grid;gap:22px;background:#fff;padding:24px 20px;border-radius:2px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+legend{font-size:13px;font-weight:500;margin-bottom:10px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0;margin:0}
+.opts span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1px solid var(--lin);border-radius:999px;font-size:14px;font-weight:400;cursor:pointer;transition:all .2s}
+.opts input:checked+span{background:var(--bur);border-color:var(--bur);color:#fff}
+.opts input:focus-visible+span{outline:2px solid var(--cha);outline-offset:2px}
+.f{display:grid;gap:6px}
+.f label{font-size:13px;font-weight:500}
+.f input,.f textarea{font:300 16px/1.4 Poppins;padding:13px 0;border:0;border-bottom:1px solid #cfc9c4;background:transparent;color:var(--ink);border-radius:0;width:100%}
+.f textarea{min-height:96px;resize:vertical}
+.f input:focus,.f textarea:focus{outline:0;border-color:var(--bur)}
+.err{font-size:12px;color:#b3261e;display:none}
+.bad .err{display:block}
+.bad input,.bad textarea{border-color:#b3261e}
+fieldset.bad legend{color:#b3261e}
+.cons{display:grid;gap:14px}
+.con{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:12.5px;line-height:1.5;color:var(--gra)}
+.con input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--bur)}
+.con.bad{color:#b3261e}
+.con .more-t{display:none}.con.open .more-t{display:inline}
+.con button{font-weight:500;color:var(--ink);text-decoration:underline;font-size:12.5px}
+.admin{font-size:12px;color:var(--gra);margin:0}
+form .btn{width:100%}
+.sent{display:none;background:#fff;padding:48px 24px;text-align:left;gap:16px;border-radius:2px}
+.sent.show{display:grid}
+.sent h3{font-size:clamp(32px,8vw,48px)}
+.sent h3 .serif{color:var(--bur)}
+.sent p{margin:0;color:var(--gra)}
+@media(min-width:1000px){.k{grid-template-columns:1fr 1.1fr;gap:72px;align-items:start}.k-l{position:sticky;top:110px;display:grid;gap:32px}form,.sent{padding:44px}}
+</style>
+<section class="sec kontakt" id="kontakt">
+ <div class="wrap k">
+  <div class="k-l">
+   <div class="k-h"><span class="lbl"><b>06</b>Kontakt</span><h2>Porozmawiajmy o Twoim domu.</h2><p>Wypełnij formularz, a my zadbamy o resztę. Wolisz od razu wybrać termin?</p>
+    <div class="k-q"><a class="btn btn-s" href="#" data-next="Kalendarz – wybór terminu spotkania">Umów spotkanie</a><a class="tel" href="tel:+48883555647"><svg><use href="#i-tel"/></svg>883 555 647</a></div></div>
+   <div class="k-v"><video id="formVid" src="video/formularz.webm" poster="img/form-poster.jpg" muted loop playsinline preload="metadata"></video><button id="formSnd" aria-pressed="false">Włącz dźwięk</button></div>
+  </div>
+  <div>
+   <form id="form" novalidate>
+    <fieldset data-req><legend>Wybierz oddział*</legend><div class="opts"><label><input type="radio" name="oddzial" value="Warszawa"><span>Warszawa</span></label><label><input type="radio" name="oddzial" value="Kraków"><span>Kraków</span></label><label><input type="radio" name="oddzial" value="Trójmiasto"><span>Trójmiasto</span></label></div><span class="err">Wybierz oddział.</span></fieldset>
+    <fieldset data-req><legend>Rynek nieruchomości*</legend><div class="opts"><label><input type="radio" name="rynek" value="pierwotny"><span>Rynek pierwotny</span></label><label><input type="radio" name="rynek" value="wtórny"><span>Rynek wtórny</span></label></div><span class="err">Wybierz rynek.</span></fieldset>
+    <fieldset data-req><legend>Nieruchomość inwestycyjna?*</legend><div class="opts"><label><input type="radio" name="inw" value="tak"><span>Tak</span></label><label><input type="radio" name="inw" value="nie"><span>Nie</span></label></div><span class="err">Zaznacz odpowiedź.</span></fieldset>
+    <div class="f"><label for="fn">Imię i nazwisko*</label><input id="fn" name="fn" autocomplete="name" required><span class="err">Podaj imię i nazwisko.</span></div>
+    <div class="f"><label for="fe">E-mail*</label><input id="fe" name="fe" type="email" autocomplete="email" required><span class="err">Podaj poprawny adres e-mail.</span></div>
+    <div class="f"><label for="ft">Numer telefonu*</label><input id="ft" name="ft" type="tel" autocomplete="tel" required pattern="[0-9 +()-]{9,}"><span class="err">Podaj numer telefonu.</span></div>
+    <div class="f"><label for="fm">Wiadomość*</label><textarea id="fm" name="fm" required placeholder="Deweloper, nazwa inwestycji, metraż, termin odbioru..."></textarea><span class="err">Napisz kilka słów o mieszkaniu.</span></div>
+    <div class="cons">
+     <label class="con" data-req><input type="checkbox" name="c1"><span>Wyrażam zgodę na przetwarzanie moich danych osobowych przez Deer Design Sp. z o.o. w celach marketingu usług własnych oraz usług i towarów spółek z grupy…<span class="more-t"> [pełna treść zgody jak na deerdesign.pl]</span> <button type="button" data-exp>Rozwiń treść</button></span></label>
+     <label class="con"><input type="checkbox" name="c2"><span>Wyrażam zgodę na przekazanie moich danych osobowych przez Deer Design Sp. z o.o. innym spółkom powiązanym kapitałowo bądź organizacyjnie z administratorem…<span class="more-t"> [pełna treść zgody jak na deerdesign.pl]</span> <button type="button" data-exp>Rozwiń treść</button></span></label>
+     <p class="admin">Administratorem danych jest Deer Design Sp. z o.o. z siedzibą w Warszawie. Szczegóły w polityce prywatności.</p>
+    </div>
+    <button class="btn btn-p" type="submit">Wyślij wiadomość <svg class="arrow"><use href="#i-arr"/></svg></button>
+   </form>
+   <div class="sent" id="sent" role="status"><span class="lbl" style="color:var(--bur)">Wiadomość wysłana</span><h3>Dziękujemy <span class="serif">za kontakt!</span></h3><p>Zespół wkrótce się z Tobą skontaktuje. Tymczasem zobacz nasze realizacje.</p><a class="btn btn-s" href="#realizacje" style="justify-self:start">Zobacz realizacje <svg class="arrow"><use href="#i-arr"/></svg></a><p style="font-size:12px">Prototyp – formularz niczego nie wysyła.</p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<!-- 07 STOPKA -->
+<style>
+.ft{background:var(--off);color:var(--ink);border-top:1px solid var(--lin);padding-top:56px;overflow:hidden}
+.ft-cols{display:grid}
+.ft details{border-bottom:1px solid var(--lin)}
+.ft summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:58px;font-size:17px;font-weight:400;cursor:pointer}
+.ft summary::-webkit-details-marker{display:none}
+.ft summary svg{width:20px;height:20px;transition:transform .25s}
+.ft details[open] summary svg{transform:rotate(45deg)}
+.ft details ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px;font-size:14px;color:var(--gra)}
+.ft details a{text-decoration:none}
+.ft-c{display:grid;gap:12px;margin:36px 0}
+.ft-c a.big{font-size:30px;font-weight:300;text-decoration:none;color:var(--bur)}
+.ft-s{font-size:13px;color:var(--gra)}
+.ft-l{font-size:12px;color:var(--gra);line-height:1.7;margin:0 0 28px}
+.ft .logo-cut{color:var(--bur);margin-bottom:-1px}
+@media(min-width:1000px){.ft{padding-top:96px}.ft-top{display:grid;grid-template-columns:1fr 2fr;gap:48px}.ft-c{margin:0}.ft-cols{grid-template-columns:repeat(4,1fr);gap:32px}.ft details{border:0;pointer-events:none}.ft summary{min-height:0;margin-bottom:16px;font-weight:500}.ft summary svg{display:none}.ft details ul{pointer-events:auto}.ft-b{display:flex;justify-content:space-between;gap:32px;margin-top:72px}}
+</style>
+<footer class="ft">
+ <div class="wrap">
+  <div class="ft-top">
+   <div class="ft-c"><span class="lbl" style="color:var(--gra)">Zadzwoń lub przyjedź</span><a class="big" href="tel:+48883555647">883 555 647</a><a class="btn btn-p" href="#kontakt" style="justify-self:start">Umów spotkanie</a></div>
+   <div class="ft-cols" id="ftCols"></div>
+  </div>
+  <div class="ft-b"><p class="ft-s">Instagram · Facebook · YouTube · TikTok · Pinterest · LinkedIn</p>
+  <p class="ft-l">Deer Design Sp. z o.o. · ul. Skierniewicka 16/20, 01-230 Warszawa · NIP 527-278-94-41 · KRS 0000652043<br>Polityka prywatności · Zgłaszanie naruszeń · PL / EN · © 2027 Deer Design</p></div>
+ </div>
+ <div class="wrap"><div class="logo-cut" role="img" aria-label="Deer Design"></div></div>
+</footer>
+
+<!-- Pasek CTA mobile + komunikat o kolejnym etapie -->
+<style>
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;gap:8px;padding:8px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 10px 30px rgba(40,10,20,.18);transform:translateY(140%);transition:transform .35s}
+.bar.on{transform:none}
+.bar .btn{flex:1;min-height:46px}
+.bar a.t{flex:none;width:46px;min-height:46px;border-radius:50%;border:1px solid var(--lin);display:grid;place-content:center;color:var(--bur)}
+.bar a.t svg{width:20px;height:20px}
+@media(min-width:1000px){.bar{display:none}}
+.toast{position:fixed;left:50%;bottom:84px;z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:14px 18px;border-radius:12px;font-size:13px;line-height:1.45;width:min(92vw,420px);transition:all .3s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast b{display:block;font-weight:500;color:var(--cha);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
+</style>
+<div class="bar" id="bar"><a class="btn btn-p" href="#kontakt">Umów spotkanie</a><a class="t" href="tel:+48883555647" aria-label="Zadzwoń: 883 555 647"><svg><use href="#i-tel"/></svg></a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), arr='<svg class="arrow"><use href="#i-arr"/></svg>';
+
+/* nagłówek, menu, pasek CTA */
+const hd=$('#hd'),hero=document.querySelector('.hero'),bar=$('#bar'),kontakt=$('#kontakt');
+const onScroll=()=>{const y=scrollY,h=hero.offsetHeight;hd.classList.toggle('on',y>h-80);const kt=kontakt.getBoundingClientRect().top;bar.classList.toggle('on',y>h*0.9&&kt>innerHeight*0.6)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const menu=$('#menu'),burger=$('#burger');
+const setMenu=o=>{menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o);burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+burger.onclick=()=>setMenu(true);$('#menuX').onclick=()=>setMenu(false);
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+/* film hero */
+const hv=$('#heroVid'),pb=$('#pause');
+hv.play?.().catch(()=>{});
+pb.onclick=()=>{if(hv.paused){hv.play().catch(()=>{});pb.textContent='❙❙ Pauza';pb.setAttribute('aria-pressed','false')}else{hv.pause();pb.textContent='▶ Odtwórz';pb.setAttribute('aria-pressed','true')}};
+
+/* komunikat dla CTA prowadzących do kolejnych ekranów */
+const toast=$('#toast');let tt;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-next]');if(!a)return;e.preventDefault();toast.innerHTML='<b>Kolejny etap projektu</b>'+a.dataset.next;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600)});
+
+/* programy */
+const progs=[['01','Smart','Funkcjonalne wykończenie w rozsądnym budżecie.','1 450','prog-smart'],['02','Modern','Więcej możliwości i swobody aranżacji.','1 640','prog-modern'],['03','High','Najwyższy standard wykończenia i dbałość o detale.','1 990','prog-high']];
+const rail=$('#progRail');
+rail.innerHTML=progs.map(p=>`<a class="prog" href="#" data-next="Strona programu ${p[1]} Life"><img src="img/${p[4]}.jpg" alt="" loading="lazy"><span class="prog-n">${p[0]}</span><div><h3>${p[1]}<span class="serif">Life</span></h3><p>${p[2]}</p><div class="prog-f"><strong>od ${p[3]} zł/m²</strong><span>Odkryj ${arr}</span></div></div></a>`).join('');
+const progUpd=()=>{const c=[...rail.children],w=c[0].offsetWidth+12;const i=Math.min(c.length-1,Math.round(rail.scrollLeft/w));$('#progNum').textContent=`0${i+1} / 03`;$('#progBar').style.left=(i*33.3)+'%'};
+rail.addEventListener('scroll',progUpd,{passive:true});
+const railGo=(r,d)=>{const c=[...r.children],w=c[0].offsetWidth+12,i=Math.round(r.scrollLeft/w)+d;r.scrollTo({left:Math.max(0,Math.min(c.length-1,i))*w,behavior:'smooth'})};
+document.querySelectorAll('[data-rail]').forEach(b=>b.onclick=()=>railGo($('#'+b.dataset.rail),+b.dataset.dir));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')railGo(rail,1);if(e.key==='ArrowLeft')railGo(rail,-1)});
+
+/* etapy – widoczny jeden naraz */
+const st=[
+ {n:'Projekt',h:'Projekt z architektem',p:'Dedykowany architekt prowadzi Cię od układu funkcjonalnego po wizualizacje 3D.',c:['Dedykowany architekt','Wizualizacje 3D','Zabudowy na wymiar'],img:'etap-projekt'},
+ {n:'Materiały',h:'Materiały, które dotkniesz',p:'Wybierasz w showroomie i w katalogu Deer Connect – ponad 5 000 produktów polskich i zagranicznych producentów.',c:['3 showroomy, ponad 2 100 m²','Katalog Deer Connect i moodboardy','Skanowanie produktów w showroomie'],img:'etap-materialy'},
+ {n:'Realizacja',h:'Realizacja pod nadzorem',p:'Prace wykonują wykwalifikowani fachowcy, a koordynator pilnuje jakości i terminów.',c:['Koordynator prac','Ponad 400 branżystów','Nadzór na każdym etapie'],img:'etap-realizacja'},
+ {n:'Logistyka',h:'Logistyka po naszej stronie',p:'Zamówienia, dostawy i kolejność prac układamy w jeden harmonogram, który zapisujemy w umowie.',c:['Harmonogram w umowie','Dostawy materiałów','Pełna logistyka i nadzór'],tl:1},
+ {n:'Klucze',h:'Odbierasz gotowe wnętrze',p:'Wprowadzasz się do skończonego domu. Na prace wykończeniowe dajemy 2 lata gwarancji.',c:['Gotowe do zamieszkania','2 lata gwarancji','Cena i termin w umowie'],img:'etap-gwarancja',big:1}];
+const tabs=$('#tabs'),stage=$('#stage');let si=0;
+tabs.innerHTML=st.map((s,i)=>`<button class="tab" role="tab" id="tab${i}" aria-selected="${i===0}"><small>0${i+1}</small><span>${s.n}</span></button>`).join('');
+const media=s=>s.tl?`<div class="stage-m tl"><h4>Harmonogram realizacji <span class="serif">w umowie</span></h4><ol><li>Zamówienia</li><li>Dostawy</li><li>Prace wykończeniowe</li><li>Odbiór kluczy</li></ol><p>Dostawy i kolejność prac układa koordynator</p></div>`:`<div class="stage-m"><img src="img/${s.img}.jpg" alt="" loading="lazy">${s.big?'<div class="stage-big">2 lata<small>gwarancji</small></div>':''}</div>`;
+const showStage=i=>{si=(i+st.length)%st.length;const s=st[si];[...tabs.children].forEach((t,k)=>t.setAttribute('aria-selected',k===si));{const t=tabs.children[si];tabs.scrollTo({left:t.offsetLeft-(tabs.clientWidth-t.offsetWidth)/2,behavior:'smooth'})}stage.setAttribute('aria-labelledby','tab'+si);
+ stage.innerHTML=media(s)+`<div class="stage-t" key="${si}"><span class="lbl">Etap 0${si+1} · ${s.n}</span><h3>${s.h}</h3><p>${s.p}</p><div class="chips">${s.c.map(c=>`<span>${c}</span>`).join('')}</div><div class="stage-nav"><span class="ind">0${si+1} / 05</span><div style="display:flex;gap:8px;align-items:center"><div class="navs"><button class="prev" data-s="-1" aria-label="Poprzedni etap" ${si?'':'disabled style="opacity:.35"'}>${arr}</button></div><button class="next" data-s="1" ${si===4?'disabled':''}>${si===4?'Ostatni etap':'Dalej: '+st[si+1].n} ${si===4?'':arr}</button></div></div></div>`};
+tabs.onclick=e=>{const t=e.target.closest('.tab');if(t)showStage([...tabs.children].indexOf(t))};
+tabs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){showStage(si+1);tabs.children[si].focus()}if(e.key==='ArrowLeft'){showStage(si-1);tabs.children[si].focus()}});
+stage.onclick=e=>{const b=e.target.closest('[data-s]');if(b&&!b.disabled)showStage(si+ +b.dataset.s)};
+let sx=null;stage.addEventListener('pointerdown',e=>{sx=e.clientX});stage.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>50){if(d<0&&si<4)showStage(si+1);if(d>0&&si>0)showStage(si-1)}});
+showStage(0);
+
+/* realizacje */
+const rz=[['sypialnia','Wnętrze w kolorze wina','Japandi, w którym bordo gra pierwsze skrzypce.'],['salon','Modern Organic na Żoliborzu','Apartament w beżach i orzechu.'],['etap-logistyka','63 m² w drewnie i zieleni','Szałwiowa kuchnia i zabudowy na wymiar.'],['jadalnia','Japandi w dębie i mikrocemencie','Kuchnia, jadalnia i salon w jednej przestrzeni.']];
+$('#grid4').innerHTML=rz.map(r=>`<a href="#" data-next="Realizacja: ${r[1]}"><figure><img src="img/${r[0]}.jpg" alt="" loading="lazy"></figure><h3>${r[1]}</h3><p>${r[2]}</p></a>`).join('');
+const fl=['Wszystkie','Smart Life','Modern Life','High Life','Domy','Wideo'];
+const fEl=$('#filters');fEl.innerHTML=fl.map((f,i)=>`<button aria-pressed="${i===0}">${f}</button>`).join('');
+fEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...fEl.children].forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.textContent;
+ $('#grid4').classList.toggle('hide',f==='Wideo');$('#rzEmpty').classList.toggle('hide',f==='Wszystkie'||f==='Wideo')};
+
+/* showroomy */
+const sh=[{c:'Warszawa',l:'Showroom · 1 400 m²',p:'7 łazienek, 5 kuchni, 3 sypialnie, 3 strefy dzienne i garderoba.',a:'ul. Skierniewicka 16/20, Warszawa',b:'Umów spotkanie w Warszawie',img:'showroom-1'},
+ {c:'Kraków',l:'Showroom · 520 m² · otwarty w 2026',p:'4 łazienki, 3 kuchnie, garderoba i salon z obrotowym telewizorem.',a:'ul. J. Marcika 4A, Kraków',b:'Umów spotkanie w Krakowie',img:'showroom-2'},
+ {c:'Trójmiasto',l:'Showroom · 220 m²',p:'2 kuchnie pokazowe, łazienka, garderoba i sale spotkań.',a:'ul. J. Słowackiego 19, bud. 6, Gdańsk',b:'Umów spotkanie w Trójmieście',img:'showroom-3'}];
+const city=$('#city'),info=$('#showInfo'),simg=$('#showImg');
+city.innerHTML=sh.map((s,i)=>`<button role="tab" aria-selected="${i===0}">${s.c}</button>`).join('');
+const showCity=i=>{const s=sh[i];[...city.children].forEach((b,k)=>b.setAttribute('aria-selected',k===i));simg.style.opacity=0;setTimeout(()=>{simg.src=`img/${s.img}.jpg`;simg.style.opacity=1},200);
+ info.innerHTML=`<span class="lbl">${s.l}</span><p>${s.p}</p><address><svg><use href="#i-pin"/></svg>${s.a}</address><div class="acts"><a class="btn" href="#kontakt" data-city="${s.c}">${s.b} ${arr}</a><a class="on" href="#" data-next="Spotkanie online – wybór terminu">lub spotkanie online →</a></div>`;
+ info.style.animation='none';info.offsetHeight;info.style.animation=''};
+city.onclick=e=>{const b=e.target.closest('button');if(b)showCity([...city.children].indexOf(b))};
+info.addEventListener('click',e=>{const a=e.target.closest('[data-city]');if(a){const r=document.querySelector(`input[name=oddzial][value="${a.dataset.city}"]`);if(r)r.checked=true}});
+showCity(0);
+
+/* film przy formularzu */
+const fv=$('#formVid'),fs=$('#formSnd');
+new IntersectionObserver(es=>es.forEach(en=>{en.isIntersecting?fv.play().catch(()=>{}):fv.pause()}),{threshold:.3}).observe(fv);
+fs.onclick=()=>{fv.muted=!fv.muted;fs.textContent=fv.muted?'Włącz dźwięk':'Wycisz';fs.setAttribute('aria-pressed',!fv.muted);fv.play().catch(()=>{})};
+
+/* formularz */
+const form=$('#form');
+form.addEventListener('click',e=>{const b=e.target.closest('[data-exp]');if(b){e.preventDefault();const c=b.closest('.con');c.classList.toggle('open');b.textContent=c.classList.contains('open')?'Zwiń':'Rozwiń treść'}});
+form.addEventListener('input',e=>e.target.closest('.f,fieldset,.con')?.classList.remove('bad'));
+form.addEventListener('change',e=>e.target.closest('fieldset,.con')?.classList.remove('bad'));
+form.addEventListener('submit',e=>{e.preventDefault();let first=null;
+ form.querySelectorAll('fieldset[data-req]').forEach(f=>{const ok=f.querySelector('input:checked');f.classList.toggle('bad',!ok);if(!ok)first??=f});
+ form.querySelectorAll('.f').forEach(f=>{const i=f.querySelector('input,textarea');const ok=i.value.trim()&&i.checkValidity();f.classList.toggle('bad',!ok);if(!ok)first??=f});
+ const c=form.querySelector('.con[data-req]');const ok=c.querySelector('input').checked;c.classList.toggle('bad',!ok);if(!ok)first??=c;
+ if(first){first.scrollIntoView({block:'center',behavior:'smooth'});return}
+ form.style.display='none';$('#sent').classList.add('show');$('#sent').scrollIntoView({block:'center',behavior:'smooth'})});
+
+/* stopka */
+const cols=[['Oferta',['Smart Life','Modern Life','High Life','Raty do 50 000 zł','Deer Connect']],['Realizacje',['Wszystkie realizacje','Wideo','Deer Book']],['Pracownia',['O nas','Kariera','Blog']],['Showroomy',['Warszawa','Kraków','Trójmiasto']]];
+$('#ftCols').innerHTML=cols.map(c=>`<details><summary>${c[0]}<svg><use href="#i-plus"/></svg></summary><ul>${c[1].map(x=>`<li><a href="#" data-next="${c[0]}: ${x}">${x}</a></li>`).join('')}</ul></details>`).join('');
+const mq=matchMedia('(min-width:1000px)');const ftOpen=()=>document.querySelectorAll('.ft details').forEach(d=>d.open=mq.matches);mq.addEventListener('change',ftOpen);ftOpen();
+}
+</script>
+</body>
+</html>
