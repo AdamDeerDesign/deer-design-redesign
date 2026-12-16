@@ -166,7 +166,8 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 .prog5 span{display:none;font-size:13px;font-weight:400}
 .prog5 button[aria-selected=true]{color:var(--ink)}
 .prog5 button[aria-selected=true] small{color:var(--bur)}
-.stage{margin-top:16px;touch-action:pan-y;background:#fff}
+.stage{margin-top:16px;touch-action:pan-y;background:#fff;display:flex;flex-direction:column}
+.stage-b{flex:1;align-content:start}
 .stage-m{position:relative;aspect-ratio:16/10;overflow:hidden;background:#222;color:#fff}
 .stage-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .stage-m::after{content:"";position:absolute;inset:0;background:var(--shade)}
@@ -194,7 +195,8 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 .stage-nav button:hover{background:var(--ink);color:#fff}
 .stage-nav button:first-child svg{transform:rotate(180deg)}
 .stage-nav button[disabled]{opacity:.25;cursor:default;background:none;color:inherit}
-.anim-n .stage-in{animation:inR .4s}.anim-p .stage-in{animation:inL .4s}
+.anim-n .stage-b,.anim-p .stage-b{animation:fadeT .35s ease}
+@keyframes fadeT{from{opacity:0}to{opacity:1}}
 @keyframes inR{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 @keyframes inL{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -306,8 +308,8 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 .all{margin-top:36px;display:grid;gap:14px}
 .all .btn{width:100%}
 .book{display:flex;align-items:center;gap:18px;padding:18px;background:var(--off);text-decoration:none}
-.book i{flex:none;width:58px;height:74px;background:linear-gradient(150deg,#5a1a30,var(--brg));box-shadow:4px 4px 0 var(--cha);display:grid;place-content:center}
-.book i::after{content:"";width:22px;height:25px;background:var(--cha);-webkit-mask:url(img/sygnet.svg) center/contain no-repeat;mask:url(img/sygnet.svg) center/contain no-repeat}
+.book i{flex:none;width:58px;height:74px;background:#111;display:grid;place-content:center}
+.book i::after{content:"";width:22px;height:25px;background:#fff;-webkit-mask:url(img/sygnet.svg) center/contain no-repeat;mask:url(img/sygnet.svg) center/contain no-repeat}
 .book div{display:grid;gap:2px;flex:1}
 .book strong{font-weight:500}
 .book small{color:var(--gra);font-size:13px}
@@ -501,19 +503,76 @@ form .btn{width:100%}
  <div class="wrap"><div class="logo-cut" role="img" aria-label="Deer Design"></div></div>
 </footer>
 
-<!-- Pasek CTA mobile (przyklejony do dołu) + komunikat o kolejnym etapie -->
+<!-- Rezerwacja: zielony pasek z najbliższym wolnym terminem + panel wyboru terminu -->
 <style>
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:#fff;box-shadow:0 -1px 0 var(--lin);padding-bottom:env(safe-area-inset-bottom);transform:translateY(110%);transition:transform .35s}
+:root{--go:#2F5D48;--go2:#244A39;--goL:#E8F0EB}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:0 0 env(safe-area-inset-bottom);background:var(--go);transform:translateY(110%);transition:transform .35s}
 .bar.on{transform:none}
-.bar .btn{flex:1;min-height:56px}
-.bar a.t{flex:none;width:64px;display:grid;place-content:center;color:var(--ink)}
-.bar a.t svg{width:22px;height:22px}
-@media(min-width:1000px){.bar{display:none}}
-.toast{position:fixed;left:50%;bottom:76px;z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:14px 18px;font-size:13px;line-height:1.45;width:min(92vw,420px);transition:all .3s;border-left:3px solid var(--bur)}
+.bar-b{width:100%;display:flex;align-items:center;gap:12px;min-height:64px;padding:0 0 0 18px;color:#fff;text-align:left}
+.pulse{position:relative;width:10px;height:10px;flex:none;border-radius:50%;background:#8FE0B0}
+.pulse::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #8FE0B0;animation:ping 2s ease-out infinite}
+@keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.bar-t{flex:1;display:grid;gap:3px;line-height:1.2}
+.bar-t small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.bar-t b{font-weight:500;font-size:14.5px}
+.bar-c{align-self:stretch;display:flex;align-items:center;gap:8px;padding:0 18px;background:var(--go2);font-weight:500;font-size:14px}
+.bar-c svg{width:18px;height:18px}
+@media(min-width:1000px){.bar{left:auto;right:24px;bottom:24px;width:400px;box-shadow:0 14px 40px rgba(20,40,30,.3)}}
+.sh-bg{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.sh-bg.open{opacity:1;visibility:visible}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:81;max-height:92svh;overflow-y:auto;background:#fff;padding:0 var(--g) calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+@media(min-width:1000px){.sheet{left:auto;right:24px;bottom:24px;width:440px;max-height:calc(100vh - 48px);padding:0 28px 24px}}
+.sh-h{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:18px 0 14px;z-index:1}
+.sh-h h3{font-size:24px}
+.sh-x{width:44px;height:44px;margin-right:-10px;font-size:30px;font-weight:200;line-height:1}
+.sh-l{display:block;font-size:12px;font-weight:500;margin:16px 0 8px}
+.bk-seg{display:flex;border:1px solid var(--ink)}
+.bk-seg button{flex:1;min-height:44px;font-size:14px;font-weight:400}
+.bk-seg button+button{border-left:1px solid var(--ink)}
+.bk-seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.bk-where{display:flex;gap:8px;align-items:center;margin:10px 0 0;font-size:13px;color:var(--gra)}
+.bk-where svg{width:16px;height:16px;flex:none}
+.days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--g)*-1);padding:0 var(--g) 2px;scroll-snap-type:x proximity}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 62px;display:grid;gap:2px;justify-items:center;padding:10px 0;border:1px solid var(--lin);scroll-snap-align:start}
+.day small{font-size:11px;color:var(--gra);text-transform:uppercase;letter-spacing:.08em}
+.day b{font-weight:400;font-size:22px;line-height:1.1}
+.day i{font-style:normal;font-size:10.5px;color:var(--go);font-weight:500}
+.day[disabled]{opacity:.35;cursor:default}
+.day[disabled] i{color:var(--gra)}
+.day[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.day[aria-pressed=true] small,.day[aria-pressed=true] i{color:#fff}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.slot{min-height:42px;border:1px solid var(--lin);font-size:14px;font-weight:400}
+.slot:not([disabled]):hover{border-color:var(--go)}
+.slot[disabled]{color:#c4beb8;text-decoration:line-through;cursor:default}
+.slot[aria-pressed=true]{background:var(--go);border-color:var(--go);color:#fff}
+.sh-f{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:#fff;margin-top:18px;padding:14px 0 0;border-top:1px solid var(--lin);display:grid;gap:10px}
+.sh-sum{font-size:14px;min-height:21px}
+.sh-sum b{font-weight:500}
+.sh-go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;background:var(--go);color:#fff;font-weight:500;font-size:15px;transition:background .2s,opacity .2s}
+.sh-go:hover{background:var(--go2)}
+.sh-go[disabled]{opacity:.35;cursor:default}
+.sh-note{margin:0;font-size:11.5px;color:var(--gra)}
+.steps2{display:flex;gap:16px;font-size:12px;color:var(--gra);margin-top:-4px}
+.steps2 b{color:var(--ink);font-weight:500}
+.toast{position:fixed;left:50%;bottom:84px;z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:14px 18px;font-size:13px;line-height:1.45;width:min(92vw,420px);transition:all .3s;border-left:3px solid var(--bur)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast b{display:block;font-weight:500;color:var(--cha);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
 </style>
-<div class="bar" id="bar"><a class="btn btn-p" href="#kontakt">Umów spotkanie <svg class="arrow"><use href="#i-arr"/></svg></a><a class="t" href="tel:+48883555647" aria-label="Zadzwoń: 883 555 647"><svg><use href="#i-tel"/></svg></a></div>
+<div class="bar" id="bar"><button class="bar-b" id="barOpen" aria-haspopup="dialog"><span class="pulse"></span><span class="bar-t"><small>Wolne terminy</small><b id="barNext">Najbliższy termin…</b></span><span class="bar-c">Zarezerwuj <svg><use href="#i-arr"/></svg></span></button></div>
+<div class="sh-bg" id="shBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" aria-hidden="true">
+ <div class="sh-h"><h3 id="shT">Zarezerwuj spotkanie</h3><button class="sh-x" id="shX" aria-label="Zamknij">×</button></div>
+ <div class="steps2"><b>1. Termin</b><span>2. Podsumowanie</span></div>
+ <span class="sh-l">Showroom</span><div class="bk-seg" id="bkCity"></div>
+ <span class="sh-l">Rodzaj spotkania</span><div class="bk-seg" id="bkType"><button aria-pressed="true" data-t="showroom">W showroomie</button><button aria-pressed="false" data-t="online">Online</button></div>
+ <p class="bk-where" id="bkWhere"></p>
+ <span class="sh-l">Dzień</span><div class="days" id="bkDays"></div>
+ <span class="sh-l" id="bkSlotsL">Godzina</span><div class="slots" id="bkSlots"></div>
+ <div class="sh-f"><div class="sh-sum" id="bkSum">Wybierz dzień i godzinę.</div><button class="sh-go" id="bkGo" disabled>Dalej: podsumowanie <svg class="arrow"><use href="#i-arr"/></svg></button><p class="sh-note">Prototyp – terminy są przykładowe. W gotowej stronie pochodzą z kalendarza rezerwacji Deer Design.</p></div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -522,7 +581,7 @@ const $=s=>document.querySelector(s), arr='<svg class="arrow"><use href="#i-arr"
 
 /* nagłówek, menu boczne, pasek CTA */
 const hd=$('#hd'),hero=document.querySelector('.hero'),bar=$('#bar'),kontakt=$('#kontakt');
-const onScroll=()=>{const y=scrollY,h=hero.offsetHeight;hd.classList.toggle('on',hero.getBoundingClientRect().bottom<=hd.offsetHeight);const kt=kontakt.getBoundingClientRect().top;bar.classList.toggle('on',y>h*0.9&&kt>innerHeight*0.6)};
+const onScroll=()=>{const y=scrollY,h=hero.offsetHeight;hd.classList.toggle('on',y>h*0.22);const kt=kontakt.getBoundingClientRect().top;bar.classList.toggle('on',y>h*0.9&&kt>innerHeight*0.6)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 addEventListener('resize',onScroll);addEventListener('load',onScroll);
 const menu=$('#menu'),burger=$('#burger'),scrim=$('#scrim');
@@ -571,7 +630,9 @@ tabs.onclick=e=>{const t=e.target.closest('button');if(t){const k=[...tabs.child
 tabs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){showStage(si+1,1);tabs.children[si].focus()}if(e.key==='ArrowLeft'){showStage(si-1,-1);tabs.children[si].focus()}});
 stage.onclick=e=>{const b=e.target.closest('[data-s]');if(b&&!b.disabled)showStage(si+ +b.dataset.s,+b.dataset.s)};
 let sx=null;stage.addEventListener('pointerdown',e=>{sx=e.clientX});stage.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>50){if(d<0&&si<4)showStage(si+1,1);if(d>0&&si>0)showStage(si-1,-1)}});
-showStage(0,0);
+st.forEach(x=>{if(x.img){const im=new Image();im.src=`img/${x.img}.jpg`}});
+const fixH=()=>{stage.style.minHeight='';let m=0;const keep=si;for(let k=0;k<st.length;k++){showStage(k,0);m=Math.max(m,stage.offsetHeight)}stage.style.minHeight=m+'px';showStage(keep,0)};
+showStage(0,0);fixH();addEventListener('resize',()=>{clearTimeout(window.__fh);window.__fh=setTimeout(fixH,200)});
 
 /* spokój – punkty pojawiają się po kolei */
 const cl=[...document.querySelectorAll('#calmList li')];
@@ -619,6 +680,46 @@ form.addEventListener('submit',e=>{e.preventDefault();let first=null;
  const c=form.querySelector('.con[data-req]');const ok=c.querySelector('input').checked;c.classList.toggle('bad',!ok);if(!ok)first??=c;
  if(first){first.scrollIntoView({block:'center',behavior:'smooth'});return}
  form.style.display='none';$('#sent').classList.add('show');$('#sent').scrollIntoView({block:'center',behavior:'smooth'})});
+
+/* rezerwacja – terminy przykładowe, układ jak w kalendarzu Deer Design: miasto → showroom/online → dzień → godzina → podsumowanie */
+{
+const CITIES=[['Warszawa','Showroom · ul. Skierniewicka 16/20, Warszawa'],['Kraków','Showroom · ul. J. Marcika 4A, Kraków'],['Trójmiasto','Showroom · ul. J. Słowackiego 19, bud. 6, Gdańsk']];
+const DN=['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'],MN=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'],MF=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+const TIMES=[];for(let m=9*60;m<=16*60;m+=30)TIMES.push(`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`);
+const bk={c:0,t:'showroom',d:null,h:null};
+const days=[];{const d=new Date();d.setHours(12,0,0,0);while(days.length<12){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)days.push(new Date(d))}}
+const seed=(a,b)=>{let x=Math.sin(a*12.9898+b*78.233)*43758.5453;return x-Math.floor(x)};
+const free=(di,c,t)=>TIMES.map((tm,ti)=>seed(days[di].getDate()+c*31+(t==='online'?7:0),ti)>.42);
+const dayFree=(di,c,t)=>seed(days[di].getDate()*3+c,t==='online'?2:1)>.18?free(di,c,t).filter(Boolean).length:0;
+const $c=$('#bkCity'),$d=$('#bkDays'),$s=$('#bkSlots'),$sum=$('#bkSum'),$go=$('#bkGo'),$w=$('#bkWhere');
+$c.innerHTML=CITIES.map((c,i)=>`<button aria-pressed="${i===0}" data-c="${i}">${c[0]}</button>`).join('');
+const firstFree=(c,t)=>{for(let i=0;i<days.length;i++){if(!dayFree(i,c,t))continue;const f=free(i,c,t),k=f.indexOf(true);if(k>=0)return[i,k]}return null};
+const fmtShort=d=>`${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`;
+const renderBar=()=>{const f=firstFree(0,'showroom');$('#barNext').textContent=f?`${fmtShort(days[f[0]])}, ${TIMES[f[1]]}`:'Sprawdź terminy'};
+const render=()=>{
+ [...$c.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===bk.c));
+ [...$('#bkType').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===bk.t));
+ $w.innerHTML=`<svg><use href="#${bk.t==='online'?'i-tel':'i-pin'}"/></svg>${bk.t==='online'?'Rozmowa wideo z architektem – link wyślemy e-mailem':CITIES[bk.c][1]}`;
+ if(bk.d===null||!dayFree(bk.d,bk.c,bk.t)){const f=firstFree(bk.c,bk.t);bk.d=f?f[0]:0;bk.h=null}
+ $d.innerHTML=days.map((d,i)=>{const n=dayFree(i,bk.c,bk.t);return `<button class="day" data-d="${i}" aria-pressed="${i===bk.d}" ${n?'':'disabled'}><small>${DN[d.getDay()]}</small><b>${d.getDate()}</b><i>${n?n+' wolne':'brak'}</i></button>`}).join('');
+ const f=free(bk.d,bk.c,bk.t);
+ $('#bkSlotsL').textContent=`Godzina – ${DN[days[bk.d].getDay()]} ${days[bk.d].getDate()} ${MF[days[bk.d].getMonth()]}`;
+ $s.innerHTML=TIMES.map((t,i)=>`<button class="slot" data-h="${i}" aria-pressed="${i===bk.h}" ${f[i]?'':'disabled aria-label="'+t+' – zajęte"'}>${t}</button>`).join('');
+ const d=days[bk.d];
+ $sum.innerHTML=bk.h===null?'Wybierz godzinę.':`<b>${DN[d.getDay()]} ${d.getDate()} ${MF[d.getMonth()]}, ${TIMES[bk.h]}</b> · ${bk.t==='online'?'online':CITIES[bk.c][0]+', showroom'}`;
+ $go.disabled=bk.h===null};
+$c.onclick=e=>{const b=e.target.closest('[data-c]');if(b){bk.c=+b.dataset.c;bk.h=null;render()}};
+$('#bkType').onclick=e=>{const b=e.target.closest('[data-t]');if(b){bk.t=b.dataset.t;bk.h=null;render()}};
+$d.onclick=e=>{const b=e.target.closest('[data-d]');if(b&&!b.disabled){bk.d=+b.dataset.d;bk.h=null;render()}};
+$s.onclick=e=>{const b=e.target.closest('[data-h]');if(b&&!b.disabled){bk.h=+b.dataset.h;render()}};
+const sheet=$('#sheet'),shBg=$('#shBg');
+const openSh=o=>{sheet.classList.toggle('open',o);shBg.classList.toggle('open',o);sheet.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':'';if(o){render();$('#shX').focus()}};
+$('#barOpen').onclick=()=>openSh(true);$('#shX').onclick=()=>openSh(false);shBg.onclick=()=>openSh(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')openSh(false)});
+$go.onclick=()=>{openSh(false);const d=days[bk.d];toast.innerHTML=`<b>Kolejny etap projektu</b>Krok 2: podsumowanie i dane kontaktowe – ${DN[d.getDay()]} ${d.getDate()} ${MF[d.getMonth()]}, ${TIMES[bk.h]}`;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200)};
+document.querySelectorAll('a[href="#kontakt"]').forEach(a=>{if(/Umów spotkanie/.test(a.textContent)&&!a.closest('.k-q'))a.addEventListener('click',e=>{e.preventDefault();openSh(true)})});
+renderBar();
+}
 
 /* stopka */
 const cols=[['Oferta',['Smart Life','Modern Life','High Life','Raty do 50 000 zł','Deer Connect']],['Realizacje',['Wszystkie realizacje','Wideo','Deer Book']],['Pracownia',['O nas','Kariera','Blog']],['Showroomy',['Warszawa','Kraków','Trójmiasto']]];
