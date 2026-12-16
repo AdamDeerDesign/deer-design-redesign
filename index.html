@@ -70,7 +70,7 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 <header class="hd" id="hd">
  <div class="wrap">
   <a href="#top" aria-label="Deer Design – strona główna"><span class="logo-w"></span></a>
-  <nav class="hd-nav" aria-label="Główna"><a href="#programy">Oferta</a><a href="#realizacje">Realizacje</a><a href="#etapy">Jak pracujemy</a><a href="#showroomy">Showroomy</a><a href="#kontakt">Kontakt</a></nav>
+  <nav class="hd-nav" aria-label="Główna"><a href="oferta.html">Oferta</a><a href="realizacje.html">Realizacje</a><a href="jak-pracujemy.html">Jak pracujemy</a><a href="kontakt.html#showroomy">Showroomy</a><a href="kontakt.html">Kontakt</a></nav>
   <div class="hd-r"><a class="hd-tel" href="tel:+48883555647" aria-label="Zadzwoń: 883 555 647"><svg><use href="#i-tel"/></svg><span>883 555 647</span></a><button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false">Menu<i></i></button></div>
  </div>
 </header>
@@ -78,7 +78,7 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 <div class="menu" id="menu" aria-hidden="true">
  <div class="menu-top"><span class="sygnet"></span><button class="menu-x" id="menuX" aria-label="Zamknij menu">×</button></div>
  <nav aria-label="Menu mobilne">
-  <a href="#programy">Oferta <span>3 programy</span></a><a href="#realizacje">Realizacje</a><a href="#etapy">Jak pracujemy <span>5 etapów</span></a><a href="#showroomy">Showroomy <span>3 miasta</span></a><a href="#kontakt">Kontakt</a>
+  <a href="oferta.html">Oferta <span>3 programy</span></a><a href="realizacje.html">Realizacje <span>6 projektów</span></a><a href="jak-pracujemy.html">Jak pracujemy <span>5 kroków</span></a><a href="kontakt.html#showroomy">Showroomy <span>3 miasta</span></a><a href="kontakt.html">Kontakt</a>
  </nav>
  <div class="menu-b"><p>Raty na wykończenie do 50 000 zł · 2–60 rat</p><a class="btn btn-p" href="#kontakt">Umów spotkanie w showroomie <svg class="arrow"><use href="#i-arr"/></svg></a><a class="btn btn-s" href="tel:+48883555647"><svg class="arrow"><use href="#i-tel"/></svg>883 555 647</a></div>
 </div>
@@ -279,7 +279,7 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
    <li><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M22 6 35 11v10c0 8-5.5 14-13 17-7.5-3-13-9-13-17V11Z"/><path d="m16.5 22 4 4 7-8"/></svg><div><b>2 lata gwarancji</b><span>Na prace wykończeniowe – także po odbiorze kluczy.</span></div></li>
    <li><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="6" y="12" width="32" height="21"/><path d="M6 18h32"/><circle cx="31" cy="27" r="2.5"/></svg><div><b>Płacisz w ratach, jeśli chcesz</b><span>Raty na wykończenie do 50 000 zł, od 2 do 60 rat.</span></div></li>
   </ul>
-  <div class="calm-cta"><a class="btn btn-s" href="#programy">Porównaj programy <svg class="arrow"><use href="#i-arr"/></svg></a><small>Wszystko powyżej obowiązuje w każdym programie.</small></div>
+  <div class="calm-cta"><a class="btn btn-s" href="oferta.html#programy">Porównaj programy <svg class="arrow"><use href="#i-arr"/></svg></a><small>Wszystko powyżej obowiązuje w każdym programie.</small></div>
  </div>
 </section>
 
@@ -305,6 +305,8 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 .badge{position:absolute;top:16px;left:16px;z-index:1;display:inline-flex;gap:6px;align-items:center;background:var(--bur);color:#fff;padding:7px 12px 7px 9px;font:500 11px/1 Poppins;letter-spacing:.14em;text-transform:uppercase}
 .badge svg{width:14px;height:14px}
 .grid4{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
+.grid4 a:last-child:nth-child(odd){grid-column:1/-1}.grid4 a:last-child:nth-child(odd) figure{aspect-ratio:16/10}
+.filters button span{opacity:.5;margin-left:6px}
 .all{margin-top:36px;display:grid;gap:14px}
 .all .btn{width:100%}
 .book{display:flex;align-items:center;gap:18px;padding:18px;background:var(--off);text-decoration:none}
@@ -328,15 +330,12 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
   <div class="sec-h"><span class="lbl"><b>04</b>Realizacje</span><h2>Wnętrza, które już oddaliśmy.</h2><p>Zobacz efekty pracy całego zespołu Deer Design. Twoje wnętrze może być jednym z nich.</p></div>
   <div class="filters" id="filters" role="group" aria-label="Filtruj realizacje"></div>
   <div class="rz">
-   <a class="feat" href="realizacja-praga.html">
-    <figure><span class="badge"><svg><use href="#i-play"/></svg>Wideo</span><img src="img/praga-kuchnia.jpg" alt="Kuchnia z jadalnią w mieszkaniu na Pradze" loading="lazy">
-     <div class="cap"><span class="lbl" style="font-size:11px">Warszawa, Praga · 68 m²</span><h3>Mid-century modern na warszawskiej Pradze</h3><p>68-metrowe mieszkanie pełne koloru i designerskich detali.</p><span>Zobacz realizację i wideo <svg class="arrow"><use href="#i-arr"/></svg></span></div></figure>
-   </a>
+   <div id="rzFeat"></div>
    <div class="grid4" id="grid4"></div>
   </div>
-  <p id="rzEmpty" class="hide" style="color:var(--gra);font-size:14px">W prototypie filtr pokazuje przykładowe realizacje. Pełna lista – na stronie Realizacje (kolejny etap).</p>
+  <p id="rzEmpty" class="hide" style="background:var(--off);padding:28px 20px;text-align:center;color:var(--gra);font-size:14px"><b style="display:block;color:var(--ink);font-weight:400;font-size:17px;margin-bottom:4px">Brak realizacji w tej kategorii w prototypie</b>W gotowej stronie pokażemy tu wszystkie projekty z tej kategorii.</p>
   <div class="all">
-   <a class="btn btn-p" href="#" data-next="Strona Realizacje – wszystkie projekty z filtrami">Zobacz wszystkie realizacje <svg class="arrow"><use href="#i-arr"/></svg></a>
+   <a class="btn btn-p" href="realizacje.html">Zobacz wszystkie realizacje <svg class="arrow"><use href="#i-arr"/></svg></a>
    <a class="book" href="#" data-next="Deer Book – katalog realizacji do pobrania"><i></i><div><strong>Deer Book</strong><small>Nasz katalog realizacji do pobrania</small></div><span>Pobierz <svg class="arrow"><use href="#i-arr"/></svg></span></a>
   </div>
   <div class="nums"><span class="lbl">10 lat w liczbach</span><ul>
@@ -614,7 +613,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-next]');if
 /* programy */
 const progs=[['01','Smart','Funkcjonalne wykończenie w rozsądnym budżecie.','1 450','prog-smart'],['02','Modern','Więcej możliwości i swobody aranżacji.','1 640','prog-modern'],['03','High','Najwyższy standard wykończenia i dbałość o detale.','1 990','prog-high']];
 const rail=$('#progRail');
-rail.innerHTML=progs.map(p=>`<a class="prog" href="#" data-next="Strona programu ${p[1]} Life"><img src="img/${p[4]}.jpg" alt="" loading="lazy"><span class="prog-n">${p[0]}</span><div><h3>${p[1]}<span class="serif">Life</span></h3><p>${p[2]}</p><div class="prog-f"><strong>od ${p[3]} zł/m²</strong><span>Odkryj ${arr}</span></div></div></a>`).join('');
+rail.innerHTML=progs.map(p=>`<a class="prog" href="oferta.html#${p[1].toLowerCase()}"><img src="img/${p[4]}.jpg" alt="" loading="lazy"><span class="prog-n">${p[0]}</span><div><h3>${p[1]}<span class="serif">Life</span></h3><p>${p[2]}</p><div class="prog-f"><strong>od ${p[3]} zł/m²</strong><span>Odkryj ${arr}</span></div></div></a>`).join('');
 const progUpd=()=>{const c=[...rail.children],w=c[0].offsetWidth+12;const i=Math.min(c.length-1,Math.round(rail.scrollLeft/w));$('#progNum').textContent=`0${i+1} / 03`;$('#progBar').style.left=(i*33.3)+'%'};
 rail.addEventListener('scroll',progUpd,{passive:true});
 const railGo=(r,d)=>{const c=[...r.children],w=c[0].offsetWidth+12,i=Math.round(r.scrollLeft/w)+d;r.scrollTo({left:Math.max(0,Math.min(c.length-1,i))*w,behavior:'smooth'})};
@@ -653,12 +652,16 @@ cl.forEach(li=>io.observe(li));
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)cl.forEach(li=>li.classList.add('in'));
 
 /* realizacje */
-const rz=[['sypialnia','Wnętrze w kolorze wina','Japandi, w którym bordo gra pierwsze skrzypce.'],['salon','Modern Organic na Żoliborzu','Apartament w beżach i orzechu.'],['etap-logistyka','63 m² w drewnie i zieleni','Szałwiowa kuchnia i zabudowy na wymiar.'],['jadalnia','Japandi w dębie i mikrocemencie','Kuchnia, jadalnia i salon w jednej przestrzeni.']];
-$('#grid4').innerHTML=rz.map(r=>`<a href="#" data-next="Realizacja: ${r[1]}"><figure><img src="img/${r[0]}.jpg" alt="" loading="lazy"></figure><h3>${r[1]}</h3><p>${r[2]}</p></a>`).join('');
-const fl=['Wszystkie','Smart Life','Modern Life','High Life','Domy','Wideo'];
-const fEl=$('#filters');fEl.innerHTML=fl.map((f,i)=>`<button aria-pressed="${i===0}">${f}</button>`).join('');
-fEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...fEl.children].forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.textContent;
- $('#grid4').classList.toggle('hide',f==='Wideo');$('#rzEmpty').classList.toggle('hide',f==='Wszystkie'||f==='Wideo')};
+const RZ=[{"file": "realizacja-praga.html", "t": "Mid-century modern na warszawskiej Pradze", "d": "68-metrowe mieszkanie pełne koloru i designerskich detali.", "tags": "modern-life wideo", "prog": "Modern Life", "m": "68 m²", "thumb": "img/praga/hero.jpg"}, {"file": "realizacja-wnetrze-w-kolorze-wina.html", "t": "Wnętrze w kolorze wina", "d": "Mieszkanie w stylu japandi, w którym bordo gra pierwsze skrzypce.", "tags": "high-life", "prog": "High Life", "m": "52 m²", "thumb": "img/wino/01.jpg"}, {"file": "realizacja-modern-classic-w-centrum-warszawy.html", "t": "Modern classic w centrum Warszawy", "d": "Klasyczne, ale z charakterem – w tym wnętrzu każdy pokój wyróżnia inny wzór.", "tags": "high-life", "prog": "High Life", "m": "62 m²", "thumb": "img/classic/01.jpg"}, {"file": "realizacja-japandi-w-debie-i-mikrocemencie.html", "t": "Japandi w dębie i mikrocemencie", "d": "Mieszkanie w stylu japandi, w którym kuchnia, jadalnia i salon tworzą jedną otwartą przestrzeń.", "tags": "modern-life", "prog": "Modern Life", "m": "68 m²", "thumb": "img/japandi/01.jpg"}, {"file": "realizacja-modern-organic-na-zoliborzu.html", "t": "Modern Organic na Żoliborzu", "d": "Apartament szyty na miarę, w stonowanej palecie beży i orzecha.", "tags": "high-life wideo", "prog": "High Life", "m": "77 m²", "thumb": "img/organic/01.jpg"}, {"file": "realizacja-63-m2-w-drewnie-i-zieleni.html", "t": "63 m² w drewnie i zieleni", "d": "Szałwiowa kuchnia i zabudowy na wymiar w mieszkaniu wykończonym pod klucz.", "tags": "modern-life wideo", "prog": "Modern Life", "m": "63 m²", "thumb": "img/m63/02.jpg"}];
+const FL=[['all','Wszystkie'],['smart-life','Smart Life'],['modern-life','Modern Life'],['high-life','High Life'],['domy','Domy'],['wideo','Wideo']];
+const fEl=$('#filters');fEl.innerHTML=FL.map(([f,n],i)=>`<button data-f="${f}" aria-pressed="${i===0}">${n}<span>${f==='all'?RZ.length:RZ.filter(r=>r.tags.split(' ').includes(f)).length}</span></button>`).join('');
+const rzRender=f=>{const L=RZ.filter(r=>f==='all'||r.tags.split(' ').includes(f));
+ [...fEl.children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));
+ const top=L[0];
+ $('#rzFeat').innerHTML=top?`<a class="feat" href="${top.file}"><figure>${top.tags.includes('wideo')?'<span class="badge"><svg><use href="#i-play"/></svg>Wideo</span>':''}<img src="${top.thumb}" alt="" loading="lazy"><div class="cap"><span class="lbl" style="font-size:11px">${top.prog} · ${top.m}</span><h3>${top.t}</h3><p>${top.d}</p><span>Zobacz realizację ${arr}</span></div></figure></a>`:'';
+ $('#grid4').innerHTML=L.slice(1).map(r=>`<a href="${r.file}"><figure>${r.tags.includes('wideo')?'<span class="badge"><svg><use href="#i-play"/></svg>Wideo</span>':''}<img src="${r.thumb}" alt="" loading="lazy"></figure><h3>${r.t}</h3><p>${r.prog} · ${r.m}</p></a>`).join('');
+ $('#rzEmpty').classList.toggle('hide',L.length>0);document.querySelector('.rz').classList.toggle('hide',!L.length)};
+fEl.onclick=e=>{const b=e.target.closest('[data-f]');if(b)rzRender(b.dataset.f)};rzRender('all');
 
 /* showroomy */
 const sh=[{c:'Warszawa',m:'1 400',l:'Showroom Warszawa',p:'7 łazienek, 5 kuchni, 3 sypialnie, 3 strefy dzienne i garderoba.',a:'ul. Skierniewicka 16/20, Warszawa',b:'Umów spotkanie w Warszawie',img:'showroom-1'},
@@ -734,8 +737,8 @@ renderBar();
 }
 
 /* stopka */
-const cols=[['Oferta',['Smart Life','Modern Life','High Life','Raty do 50 000 zł','Deer Connect']],['Realizacje',['Wszystkie realizacje','Wideo','Deer Book']],['Pracownia',['O nas','Kariera','Blog']],['Showroomy',['Warszawa','Kraków','Trójmiasto']]];
-$('#ftCols').innerHTML=cols.map(c=>`<details><summary>${c[0]}<svg><use href="#i-plus"/></svg></summary><ul>${c[1].map(x=>`<li><a href="#" data-next="${c[0]}: ${x}">${x}</a></li>`).join('')}</ul></details>`).join('');
+const cols=[['Oferta',[['Smart Life','oferta.html#programy'],['Modern Life','oferta.html#programy'],['High Life','oferta.html#programy'],['Raty do 50 000 zł','oferta.html#raty'],['Katalog Deer Connect','oferta.html#katalog']]],['Realizacje',[['Wszystkie realizacje','realizacje.html'],['High Life','realizacje.html#high-life'],['Modern Life','realizacje.html#modern-life'],['Z wideo','realizacje.html#wideo']]],['Jak pracujemy',[['5 kroków','jak-pracujemy.html#kroki'],['Twój zespół','jak-pracujemy.html#zespol'],['Gwarancje','jak-pracujemy.html#spokoj']]],['Kontakt',[['Warszawa','kontakt.html#warszawa'],['Kraków','kontakt.html#krakow'],['Trójmiasto','kontakt.html#trojmiasto'],['Formularz','kontakt.html#formularz']]]];
+$('#ftCols').innerHTML=cols.map(c=>`<details><summary>${c[0]}<svg><use href="#i-plus"/></svg></summary><ul>${c[1].map(x=>`<li><a href="${x[1]}">${x[0]}</a></li>`).join('')}</ul></details>`).join('');
 const ftOpen=()=>document.querySelectorAll('.ft details').forEach(d=>d.open=desk.matches);desk.addEventListener('change',ftOpen);ftOpen();
 }
 </script>
