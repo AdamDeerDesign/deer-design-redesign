@@ -328,7 +328,7 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
   <div class="sec-h"><span class="lbl"><b>04</b>Realizacje</span><h2>Wnętrza, które już oddaliśmy.</h2><p>Zobacz efekty pracy całego zespołu Deer Design. Twoje wnętrze może być jednym z nich.</p></div>
   <div class="filters" id="filters" role="group" aria-label="Filtruj realizacje"></div>
   <div class="rz">
-   <a class="feat" href="#" data-next="Realizacja: Mid-century modern na Pradze (z wideo)">
+   <a class="feat" href="realizacja-praga.html">
     <figure><span class="badge"><svg><use href="#i-play"/></svg>Wideo</span><img src="img/praga-kuchnia.jpg" alt="Kuchnia z jadalnią w mieszkaniu na Pradze" loading="lazy">
      <div class="cap"><span class="lbl" style="font-size:11px">Warszawa, Praga · 68 m²</span><h3>Mid-century modern na warszawskiej Pradze</h3><p>68-metrowe mieszkanie pełne koloru i designerskich detali.</p><span>Zobacz realizację i wideo <svg class="arrow"><use href="#i-arr"/></svg></span></div></figure>
    </a>
@@ -520,9 +520,9 @@ form .btn{width:100%}
 @media(min-width:1000px){.bar{left:auto;right:24px;bottom:24px;width:400px;box-shadow:0 14px 40px rgba(20,40,30,.3)}}
 .sh-bg{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .sh-bg.open{opacity:1;visibility:visible}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:81;max-height:92svh;overflow-y:auto;background:#fff;padding:0 var(--g) calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:81;max-height:92svh;overflow-y:auto;overflow-x:hidden;background:#fff;padding:0 var(--g) calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);visibility:hidden}
 .sheet.open{transform:none;visibility:visible}
-@media(min-width:1000px){.sheet{left:auto;right:24px;bottom:24px;width:440px;max-height:calc(100vh - 48px);padding:0 28px 24px}}
+
 .sh-h{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:18px 0 14px;z-index:1}
 .sh-h h3{font-size:24px}
 .sh-x{width:44px;height:44px;margin-right:-10px;font-size:30px;font-weight:200;line-height:1}
@@ -557,6 +557,18 @@ form .btn{width:100%}
 .sh-note{margin:0;font-size:11.5px;color:var(--gra)}
 .steps2{display:flex;gap:16px;font-size:12px;color:var(--gra);margin-top:-4px}
 .steps2 b{color:var(--ink);font-weight:500}
+@media(min-width:1000px){
+.sheet{left:auto;right:0;top:0;bottom:0;width:min(680px,52vw);max-height:none;height:100vh;padding:0 56px 32px;transform:translateX(100%);display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sh-h{padding:40px 0 18px}.sh-h h3{font-size:40px}
+.sh-l{font-size:13px;margin:26px 0 10px}
+.bk-seg button{min-height:52px;font-size:15px}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;overflow:visible;margin:0;padding:0}
+.day{flex:none;padding:14px 0}.day b{font-size:26px}
+.slots{grid-template-columns:repeat(5,1fr);gap:8px}.slot{min-height:50px;font-size:15px}
+.sh-f{margin-top:auto;position:static;padding-top:22px}
+.sh-go{min-height:60px;font-size:16px}
+.bk-where{font-size:14px}}
 .toast{position:fixed;left:50%;bottom:84px;z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:14px 18px;font-size:13px;line-height:1.45;width:min(92vw,420px);transition:all .3s;border-left:3px solid var(--bur)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast b{display:block;font-weight:500;color:var(--cha);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
