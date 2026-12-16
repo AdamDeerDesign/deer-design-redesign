@@ -95,3 +95,15 @@ $('#shX').onclick=()=>openSh(false);shBg.onclick=()=>openSh(false);addEventListe
 $('#bkGo').onclick=()=>{openSh(false);const d=days[bk.d];say(`Krok 2: podsumowanie i dane kontaktowe – ${DN[d.getDay()]} ${d.getDate()} ${MF[d.getMonth()]}, ${TIMES[bk.h]}`)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;e.preventDefault();if(b.dataset.city)bk.c=+b.dataset.city;setMenu(false);openSh(true)});
 }
+
+/* Raty – rysunek architektoniczny rysuje się „na żywo”, gdy sekcja wejdzie na ekran */
+(()=>{const s=document.querySelector('[data-draw]');if(!s)return;const svg=s.querySelector('.plan'),li=[...s.querySelectorAll('.r-steps li')];if(!svg)return;
+let t=0;const groups=['.d1','.d2','.d3'];groups.forEach((g,gi)=>{svg.querySelectorAll(g+' path').forEach(p=>{const L=p.getTotalLength?p.getTotalLength():300;const dur=Math.min(.9,Math.max(.25,L/(gi?1100:800)));p.style.setProperty('--d',t.toFixed(2)+'s');p.style.setProperty('--t',dur.toFixed(2)+'s');t+=dur*.6});li[gi]&&(li[gi]._at=gi?t*0.85:0)});
+const d4=svg.querySelector('.d4'),d5=svg.querySelector('.d5');d4&&d4.style.setProperty('--d',t.toFixed(2)+'s');d5&&d5.style.setProperty('--d',(t+.6).toFixed(2)+'s');if(li[3])li[3]._at=t+.6;
+let timers=[];const run=()=>{svg.classList.add('go');li.forEach(l=>timers.push(setTimeout(()=>l.classList.add('on'),(l._at||0)*1000)))};
+const reset=()=>{timers.forEach(clearTimeout);timers=[];svg.classList.remove('go');li.forEach(l=>l.classList.remove('on'))};
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)run();else if(e.boundingClientRect.top>0)reset()}),{threshold:.35}).observe(s)})();
+
+/* Skok do kotwicy z innej strony – element pod nagłówkiem, możliwie na środku ekranu */
+(()=>{const go=()=>{const h=location.hash;if(!h||h.length<2)return;let el;try{el=document.querySelector(h)}catch(e){return}if(!el)return;const hd=(document.querySelector('.hd')||{}).offsetHeight||64,vh=innerHeight-hd,r=el.getBoundingClientRect(),top=r.top+scrollY-hd-Math.max(16,(vh-r.height)/2);scrollTo({top:Math.max(0,top),behavior:'instant'})};
+if(location.hash){addEventListener('load',()=>setTimeout(go,60));setTimeout(go,300)}})();

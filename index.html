@@ -55,7 +55,7 @@ h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.08}
 .burger{height:44px;display:flex;align-items:center;gap:10px;padding:0 0 0 8px;font:500 11px/1 Poppins;letter-spacing:.2em;text-transform:uppercase}
 .burger i{display:grid;gap:6px}.burger i::before,.burger i::after{content:"";display:block;width:24px;height:1.5px;background:currentColor}
 .hd-nav{display:none}
-@media(min-width:1000px){.hd .wrap{height:76px}.hd-nav{display:flex;gap:34px;font-size:14px;font-weight:400}.hd-nav a{text-decoration:none;opacity:.9}.hd-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}.burger{display:none}.hd-tel{width:auto;display:flex;gap:10px;align-items:center;text-decoration:none;font-size:14px;font-weight:500}.hd-tel span{display:inline}}
+@media(min-width:1000px){.hd .wrap{height:76px}.hd-nav{display:flex;gap:34px;font-size:14px;font-weight:400}.hd-nav a{text-decoration:none;opacity:.95;font-weight:500}.hd-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}.burger{display:none}.hd-tel{width:auto;display:flex;gap:10px;align-items:center;text-decoration:none;font-size:14px;font-weight:500}.hd-tel span{display:inline}}
 .scrim{position:fixed;inset:0;z-index:59;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
 .scrim.open{opacity:1;visibility:visible}
 .menu{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(88vw,420px);background:#fff;color:var(--ink);display:flex;flex-direction:column;padding:0 var(--g) calc(24px + env(safe-area-inset-bottom));transform:translateX(100%);transition:transform .45s cubic-bezier(.7,0,.2,1);visibility:hidden;overflow-y:auto}
@@ -421,6 +421,8 @@ h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.08}
 .vid.big{grid-template-columns:1fr;padding:0;background:none}
 .vid.big .vid-t{display:none}
 .vid-close{display:none}
+.vid-snd{display:none;position:absolute;left:12px;bottom:12px;z-index:1;align-items:center;gap:8px;padding:9px 13px 9px 10px;background:rgba(17,17,17,.72);color:#fff;font-size:12px;font-weight:500;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .25s}.vid-snd svg{width:18px;height:18px}.vid:hover .vid-snd{background:#471224}.vid.big .vid-snd{display:inline-flex}
+@media(min-width:1000px){.vid-snd{display:inline-flex}.vid-m{cursor:pointer!important}}
 .vid.big .vid-close{display:inline-flex;position:absolute;right:10px;top:10px;z-index:1;background:#fff;color:var(--ink);padding:8px 12px;font-size:12px;font-weight:500}
 form{display:grid;gap:14px;background:#fff;padding:24px 18px 26px;border-top:3px solid #111;box-shadow:0 18px 40px rgba(0,0,0,.06)}
 .fhead{display:grid;gap:8px;padding-bottom:6px}.fhead .lbl{color:#471224}.fhead h3{font-size:clamp(26px,7vw,34px);font-weight:400}.fhead p{margin:0;font-size:14px;color:var(--gra)}
@@ -466,7 +468,7 @@ form .btn{width:100%}
   <div class="k-l">
    <div class="k-h"><span class="lbl"><b>06</b>Kontakt</span><h2>Porozmawiajmy o Twoim domu.</h2><p>Zostaw wiadomość w formularzu albo od razu wybierz termin spotkania w showroomie lub online.</p>
     <div class="k-q"><a class="btn btn-s" href="#kontakt" data-book>Umów spotkanie</a><a class="tel" href="tel:+48883555647"><svg><use href="#i-tel"/></svg>883 555 647</a></div></div>
-   <button class="vid" id="vid" type="button" aria-label="Odtwórz film z dźwiękiem"><span class="vid-m"><video id="formVid" src="video/formularz.webm" poster="img/form-poster.jpg" muted loop playsinline preload="metadata"></video><span class="vid-close" id="vidClose">Zamknij ×</span></span><span class="vid-t"><b>Kupiłeś dom lub mieszkanie?</b><span style="font-size:13px;color:var(--gra)">Zobacz, jak zaczynamy współpracę (37 s)</span><br><small><svg><use href="#i-play"/></svg>Odtwórz z dźwiękiem</small></span></button>
+   <button class="vid" id="vid" type="button" aria-label="Odtwórz film z dźwiękiem"><span class="vid-m"><video id="formVid" src="video/formularz.webm" poster="img/form-poster.jpg" muted loop playsinline preload="metadata"></video><span class="vid-close" id="vidClose">Zamknij ×</span><span class="vid-snd" id="vidSnd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 5 6m0-6-5 6"/></svg><span>Włącz dźwięk</span></span></span><span class="vid-t"><b>Kupiłeś dom lub mieszkanie?</b><span style="font-size:13px;color:var(--gra)">Zobacz, jak zaczynamy współpracę (37 s)</span><br><small><svg><use href="#i-play"/></svg>Odtwórz z dźwiękiem</small></span></button>
   </div>
   <div>
    <form id="form" novalidate>
@@ -546,7 +548,7 @@ form .btn{width:100%}
 .bar-t b{font-weight:500;font-size:14.5px}
 .bar-c{align-self:stretch;display:flex;align-items:center;gap:8px;padding:0 18px;background:#2E0B17;font-weight:500;font-size:14px}
 .bar-c svg{width:18px;height:18px}
-@media(min-width:1000px){.bar{left:auto;right:24px;bottom:24px;width:400px;box-shadow:0 14px 40px rgba(46,11,23,.35)}}
+@media(min-width:1000px){.bar{left:auto;right:24px;bottom:24px;width:400px;box-shadow:0 14px 40px rgba(46,11,23,.35)}.bar:not(.on){transform:translateY(calc(100% + 48px))}}
 .sh-bg{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .sh-bg.open{opacity:1;visibility:visible}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:81;max-height:92svh;overflow-y:auto;overflow-x:hidden;background:#fff;padding:0 var(--g) calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);visibility:hidden}
@@ -718,6 +720,8 @@ showCity(0);
 /* film przy formularzu: miniatura na telefonie, po kliknięciu duży z dźwiękiem */
 const fv=$('#formVid'),vid=$('#vid'),desk=matchMedia('(min-width:1000px)');
 new IntersectionObserver(es=>es.forEach(en=>{en.isIntersecting?fv.play().catch(()=>{}):fv.pause()}),{threshold:.3}).observe(fv);
+const snd=$('#vidSnd'),ON='<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',OFF='<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 5 6m0-6-5 6"/>';
+const sndUp=()=>{snd.querySelector('svg').innerHTML=fv.muted?OFF:ON;snd.querySelector('span').textContent=fv.muted?'Włącz dźwięk':'Wycisz';vid.setAttribute('aria-label',fv.muted?'Włącz dźwięk filmu':'Wycisz film')};fv.addEventListener('volumechange',sndUp);
 vid.onclick=e=>{if(desk.matches&&!e.target.closest('#vidClose')){fv.muted=!fv.muted;fv.play().catch(()=>{});return}
  if(e.target.closest('#vidClose')){vid.classList.remove('big');fv.muted=true;return}
  if(!vid.classList.contains('big')){vid.classList.add('big');fv.muted=false;fv.currentTime=0;fv.play().catch(()=>{})}};
