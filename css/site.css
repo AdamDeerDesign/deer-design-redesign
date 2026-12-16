@@ -6,7 +6,7 @@ body{margin:0;background:#fff;color:var(--ink);font:300 16px/1.6 Poppins,system-
 img,video{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
+h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.08}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--g)}
 .lbl{font:500 12px/1 Poppins;letter-spacing:.22em;text-transform:uppercase}
 .lbl b{font-weight:500;color:#471224;margin-right:10px}
@@ -29,6 +29,7 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 /* nagłówek + menu boczne */
 .hd{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .3s}
 .hd.on,.hd.solid{background:rgba(14,14,14,.96);backdrop-filter:blur(10px)}
+@media(max-width:999px){.hd{background:#0E0E0E}.back{top:76px}}
 .hd .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .logo-w{display:block;width:118px;aspect-ratio:130.6/23.8;background:currentColor;-webkit-mask:url(../img/logo-word.svg) center/contain no-repeat;mask:url(../img/logo-word.svg) center/contain no-repeat}
 .hd-nav{display:none}

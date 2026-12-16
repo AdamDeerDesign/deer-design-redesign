@@ -16,7 +16,7 @@ body{margin:0;background:#fff;color:var(--ink);font:300 16px/1.6 Poppins,system-
 img,video{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
+h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.08}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--g)}
 .lbl{font:500 12px/1 Poppins;letter-spacing:.22em;text-transform:uppercase}
 .lbl b{font-weight:500;color:var(--bur);margin-right:10px}
@@ -33,6 +33,7 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 @media(min-width:1000px){:root{--g:48px}.sec{padding:128px 0}.sec-h{grid-template-columns:1fr 1fr;align-items:end;margin-bottom:56px}.sec-h .lbl{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<style>.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}.rv.in{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-arr" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.1 2A17 17 0 0 1 4.5 5.6a2 2 0 0 1 2.1-2.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/></symbol><symbol id="i-chk" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
@@ -41,6 +42,7 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 <style>
 .hd{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .3s,color .3s,box-shadow .3s}
 .hd.on{background:rgba(14,14,14,.96);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(10px)}
+@media(max-width:999px){.hd{background:#0E0E0E}}
 .hd .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .sygnet{display:block;width:28px;height:32px;background:currentColor;-webkit-mask:url(img/sygnet.svg) center/contain no-repeat;mask:url(img/sygnet.svg) center/contain no-repeat}
 .hd.on .sygnet{background:#fff}
@@ -123,8 +125,8 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--g);scroll-padding:0 var(--g)}
 .rail::-webkit-scrollbar{display:none}
 .prog{position:relative;flex:0 0 80%;aspect-ratio:312/500;scroll-snap-align:start;color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:24px;text-decoration:none}
-.prog img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.prog:hover img{transform:scale(1.04)}
+.prog img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);transform:scale(var(--z,1.18));transform-origin:var(--to,50% 80%);transition:transform .8s}
+.prog:hover img{transform:scale(calc(var(--z,1.18) + .04))}
 .prog::before{content:"";position:absolute;inset:0;z-index:1;background:var(--shade)}
 .prog>:not(img){position:relative;z-index:2}
 .prog-n{font:500 12px/1 Poppins;letter-spacing:.2em;text-shadow:0 1px 12px rgba(0,0,0,.4)}
@@ -310,7 +312,7 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 .all{margin-top:36px;display:grid;gap:14px}
 .all .btn{width:100%}
 .book{display:flex;align-items:center;gap:18px;padding:18px;background:var(--off);text-decoration:none}
-.book i{flex:none;width:58px;height:74px;background:#111;display:grid;place-content:center}
+.book img{flex:none;width:96px;height:96px;object-fit:cover}
 .book i::after{content:"";width:22px;height:25px;background:#fff;-webkit-mask:url(img/sygnet.svg) center/contain no-repeat;mask:url(img/sygnet.svg) center/contain no-repeat}
 .book div{display:grid;gap:2px;flex:1}
 .book strong{font-weight:500}
@@ -336,7 +338,7 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
   <p id="rzEmpty" class="hide" style="background:var(--off);padding:28px 20px;text-align:center;color:var(--gra);font-size:14px"><b style="display:block;color:var(--ink);font-weight:400;font-size:17px;margin-bottom:4px">Brak realizacji w tej kategorii w prototypie</b>W gotowej stronie pokażemy tu wszystkie projekty z tej kategorii.</p>
   <div class="all">
    <a class="btn btn-p" href="realizacje.html">Zobacz wszystkie realizacje <svg class="arrow"><use href="#i-arr"/></svg></a>
-   <a class="book" href="#" data-next="Deer Book – katalog realizacji do pobrania"><i></i><div><strong>Deer Book</strong><small>Nasz katalog realizacji do pobrania</small></div><span>Pobierz <svg class="arrow"><use href="#i-arr"/></svg></span></a>
+   <a class="book" href="#" data-next="Deer Book – katalog realizacji do pobrania"><img src="img/deerbook.jpg" alt="Deer Book – katalog realizacji" loading="lazy"><div><strong>Deer Book</strong><small>Nasz katalog realizacji do pobrania</small></div><span>Pobierz <svg class="arrow"><use href="#i-arr"/></svg></span></a>
   </div>
   <div class="nums"><span class="lbl">10 lat w liczbach</span><ul>
    <li><strong>5 000+</strong><span>wykończonych projektów od początku działalności</span></li>
@@ -357,7 +359,7 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 .show-card{margin-top:16px;background:#fff;display:grid}
 .show-ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#ddd}
 .show-ph img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
-.show-ph .area{position:absolute;left:0;bottom:0;background:#fff;padding:12px 16px 0 0;font-size:40px;line-height:1;font-weight:300;color:var(--bur)}
+.show-ph .area{position:absolute;left:0;bottom:0;background:#fff;padding:14px 18px 0 18px;font-size:40px;line-height:1;font-weight:300;color:var(--bur)}
 .show-ph .area small{font-size:16px;margin-left:4px}
 .show-i{padding:20px 18px 22px;display:grid;gap:12px;animation:fade .4s}
 .show-i .lbl{font-size:11px;color:var(--gra)}
@@ -611,9 +613,10 @@ const toast=$('#toast');let tt;
 document.addEventListener('click',e=>{const a=e.target.closest('[data-next]');if(!a)return;e.preventDefault();toast.innerHTML='<b>Kolejny etap projektu</b>'+a.dataset.next;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600)});
 
 /* programy */
+const PO={Smart:'--op:30% 50%;--to:25% 88%;--z:1.22',Modern:'--op:50% 50%;--to:50% 78%;--z:1.16',High:'--op:40% 50%;--to:40% 70%;--z:1.1'};
 const progs=[['01','Smart','Funkcjonalne wykończenie w rozsądnym budżecie.','1 450','prog-smart'],['02','Modern','Więcej możliwości i swobody aranżacji.','1 640','prog-modern'],['03','High','Najwyższy standard wykończenia i dbałość o detale.','1 990','prog-high']];
 const rail=$('#progRail');
-rail.innerHTML=progs.map(p=>`<a class="prog" href="oferta.html#${p[1].toLowerCase()}"><img src="img/${p[4]}.jpg" alt="" loading="lazy"><span class="prog-n">${p[0]}</span><div><h3>${p[1]}<span class="serif">Life</span></h3><p>${p[2]}</p><div class="prog-f"><strong>od ${p[3]} zł/m²</strong><span>Odkryj ${arr}</span></div></div></a>`).join('');
+rail.innerHTML=progs.map(p=>`<a class="prog" href="oferta.html#${p[1].toLowerCase()}"><img src="img/${p[4]}.jpg" alt="" loading="lazy" style="${PO[p[1]]}"><span class="prog-n">${p[0]}</span><div><h3>${p[1]}<span class="serif">Life</span></h3><p>${p[2]}</p><div class="prog-f"><strong>od ${p[3]} zł/m²</strong><span>Odkryj ${arr}</span></div></div></a>`).join('');
 const progUpd=()=>{const c=[...rail.children],w=c[0].offsetWidth+12;const i=Math.min(c.length-1,Math.round(rail.scrollLeft/w));$('#progNum').textContent=`0${i+1} / 03`;$('#progBar').style.left=(i*33.3)+'%'};
 rail.addEventListener('scroll',progUpd,{passive:true});
 const railGo=(r,d)=>{const c=[...r.children],w=c[0].offsetWidth+12,i=Math.round(r.scrollLeft/w)+d;r.scrollTo({left:Math.max(0,Math.min(c.length-1,i))*w,behavior:'smooth'})};
@@ -625,7 +628,7 @@ const st=[
  {n:'Projekt',h:'Projekt z architektem',p:'Dedykowany architekt prowadzi Cię od układu funkcjonalnego po wizualizacje 3D.',c:['Dedykowany architekt','Wizualizacje 3D','Zabudowy na wymiar'],img:'etap-projekt'},
  {n:'Materiały',h:'Materiały, które dotkniesz',p:'Wybierasz w showroomie i w katalogu Deer Connect – ponad 5 000 produktów polskich i zagranicznych producentów.',c:['3 showroomy, ponad 2 100 m²','Katalog Deer Connect i moodboardy','Skanowanie produktów w showroomie'],img:'etap-materialy'},
  {n:'Realizacja',h:'Realizacja pod nadzorem',p:'Prace wykonują wykwalifikowani fachowcy, a koordynator pilnuje jakości i terminów.',c:['Koordynator prac','Ponad 400 branżystów','Nadzór na każdym etapie'],img:'etap-realizacja'},
- {n:'Logistyka',h:'Logistyka po naszej stronie',p:'Zamówienia, dostawy i kolejność prac układamy w jeden harmonogram, który zapisujemy w umowie.',c:['Harmonogram w umowie','Dostawy materiałów','Pełna logistyka i nadzór'],tl:1,img:'ekspertka'},
+ {n:'Logistyka',h:'Logistyka po naszej stronie',p:'Zamówienia, dostawy i kolejność prac układamy w jeden harmonogram, który zapisujemy w umowie.',c:['Harmonogram w umowie','Dostawy materiałów','Pełna logistyka i nadzór'],tl:1,img:'etap-logistyka'},
  {n:'Klucze',h:'Odbierasz gotowe wnętrze',p:'Wprowadzasz się do skończonego domu. Na prace wykończeniowe dajemy 2 lata gwarancji.',c:['Gotowe do zamieszkania','2 lata gwarancji','Cena i termin w umowie'],img:'etap-gwarancja',big:1}];
 const tabs=$('#tabs'),stage=$('#stage');let si=0;
 tabs.innerHTML=st.map((s,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===0}" aria-label="Etap 0${i+1}: ${s.n}"><i></i><small>0${i+1}</small><span>${s.n}</span></button>`).join('');
@@ -644,6 +647,11 @@ let sx=null;stage.addEventListener('pointerdown',e=>{sx=e.clientX});stage.addEve
 st.forEach(x=>{if(x.img){const im=new Image();im.src=`img/${x.img}.jpg`}});
 const fixH=()=>{stage.style.minHeight='';let m=0;const keep=si;for(let k=0;k<st.length;k++){showStage(k,0);m=Math.max(m,stage.offsetHeight)}stage.style.minHeight=m+'px';showStage(keep,0)};
 showStage(0,0);fixH();addEventListener('resize',()=>{clearTimeout(window.__fh);window.__fh=setTimeout(fixH,200)});
+
+/* pojawianie się elementów przy przewijaniu (jak w sekcji Spokój) */
+{const T=['#programy .sec-h','#progRail','#etapy .sec-h','#tabs','#zespol .sec-h','.team-ph','.team-b','#realizacje .sec-h','#filters','.rz','.all','.nums li','#showroomy .sec-h','.seg','.show-card','.k-h','.vid','#form','.ft-top'];
+ const els=T.flatMap(t=>[...document.querySelectorAll(t)]);const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.08});
+ els.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight)return;el.classList.add('rv');if(el.matches('.nums li'))el.style.transitionDelay=((i%4)*.12)+'s';io2.observe(el)})}
 
 /* spokój – punkty pojawiają się po kolei */
 const cl=[...document.querySelectorAll('#calmList li')];

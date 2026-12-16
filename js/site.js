@@ -22,6 +22,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-next]');if
 /* pojawianie się zdjęć */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 $$('.reveal').forEach(el=>io.observe(el));
+$$('.sec-h,.ch-h,.facts,.intro,.quote blockquote,.gal-h,.grid,.more h2,.rail,.steps,.roles,.progs,.pillars,.adv,.svc,.coop,.seg,.sr,.kgrid>*,.cat .inner>*,.filters,.book,.cta .wrap>*').forEach(el=>{if(el.classList.contains('reveal')||el.getBoundingClientRect().top<innerHeight)return;el.classList.add('reveal');io.observe(el)});
 
 /* stopka: rozwinięta na desktopie */
 const desk=matchMedia('(min-width:1000px)');const ftO=()=>$$('.ft details').forEach(d=>d.open=desk.matches);desk.addEventListener('change',ftO);ftO();
