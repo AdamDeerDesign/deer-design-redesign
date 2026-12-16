@@ -6,7 +6,7 @@ body{margin:0;background:#fff;color:var(--ink);font:300 16px/1.6 Poppins,system-
 img,video{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.08}
+h1,h2,h3{font-weight:500;margin:0;letter-spacing:-.02em;line-height:1.08}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--g)}
 .lbl{font:500 12px/1 Poppins;letter-spacing:.22em;text-transform:uppercase}
 .lbl b{font-weight:500;color:#471224;margin-right:10px}

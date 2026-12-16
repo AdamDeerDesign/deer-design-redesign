@@ -98,7 +98,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if
 
 /* Raty – rysunek architektoniczny rysuje się „na żywo”, gdy sekcja wejdzie na ekran */
 (()=>{const s=document.querySelector('[data-draw]');if(!s)return;const svg=s.querySelector('.plan'),li=[...s.querySelectorAll('.r-steps li')];if(!svg)return;
-let t=0;const groups=['.d1','.d2','.d3'];groups.forEach((g,gi)=>{svg.querySelectorAll(g+' path').forEach(p=>{const L=p.getTotalLength?p.getTotalLength():300;const dur=Math.min(.9,Math.max(.25,L/(gi?1100:800)));p.style.setProperty('--d',t.toFixed(2)+'s');p.style.setProperty('--t',dur.toFixed(2)+'s');t+=dur*.6});li[gi]&&(li[gi]._at=gi?t*0.85:0)});
+let t=0;const groups=['.d1','.d2','.d3'];groups.forEach((g,gi)=>{svg.querySelectorAll(g+' path').forEach(p=>{const L=p.getTotalLength?p.getTotalLength():300;const dur=Math.min(2.4,Math.max(.6,L/(gi?260:200)));p.style.setProperty('--d',t.toFixed(2)+'s');p.style.setProperty('--t',dur.toFixed(2)+'s');t+=dur*.37});li[gi]&&(li[gi]._at=gi?t*0.85:0)});
 const d4=svg.querySelector('.d4'),d5=svg.querySelector('.d5');d4&&d4.style.setProperty('--d',t.toFixed(2)+'s');d5&&d5.style.setProperty('--d',(t+.6).toFixed(2)+'s');if(li[3])li[3]._at=t+.6;
 let timers=[];const run=()=>{svg.classList.add('go');li.forEach(l=>timers.push(setTimeout(()=>l.classList.add('on'),(l._at||0)*1000)))};
 const reset=()=>{timers.forEach(clearTimeout);timers=[];svg.classList.remove('go');li.forEach(l=>l.classList.remove('on'))};
@@ -107,3 +107,11 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)run();else if(e.
 /* Skok do kotwicy z innej strony – element pod nagłówkiem, możliwie na środku ekranu */
 (()=>{const go=()=>{const h=location.hash;if(!h||h.length<2)return;let el;try{el=document.querySelector(h)}catch(e){return}if(!el)return;const hd=(document.querySelector('.hd')||{}).offsetHeight||64,vh=innerHeight-hd,r=el.getBoundingClientRect(),top=r.top+scrollY-hd-Math.max(16,(vh-r.height)/2);scrollTo({top:Math.max(0,top),behavior:'instant'})};
 if(location.hash){addEventListener('load',()=>setTimeout(go,60));setTimeout(go,300)}})();
+
+/* Deer Connect – liczba od 0 i wjazd grafiki */
+(()=>{const n=document.querySelector('[data-count]');const im=document.querySelector('.cat-img');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+ if(e.target===im){im.classList.add('in');return}
+ const to=+n.dataset.count,suf=n.dataset.suf||'',t0=performance.now(),fmt=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+ const st=now=>{const x=Math.min(1,(now-t0)/2000),k=1-Math.pow(1-x,3);n.textContent=fmt(Math.round(to*k))+suf;if(x<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.3});
+if(n){n.textContent='0'+(n.dataset.suf||'');io.observe(n)}if(im)io.observe(im)})();

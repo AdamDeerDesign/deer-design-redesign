@@ -16,7 +16,7 @@ body{margin:0;background:#fff;color:var(--ink);font:300 16px/1.6 Poppins,system-
 img,video{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.08}
+h1,h2,h3{font-weight:500;margin:0;letter-spacing:-.02em;line-height:1.08}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--g)}
 .lbl{font:500 12px/1 Poppins;letter-spacing:.22em;text-transform:uppercase}
 .lbl b{font-weight:500;color:var(--bur);margin-right:10px}
@@ -137,7 +137,7 @@ h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.08}
 .prog-cta .arrow{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .prog:hover .prog-cta .arrow{transform:translateX(6px)}
 .prog-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:2px}
-.prog h3{font-size:clamp(30px,8vw,40px);line-height:1;font-weight:400}
+.prog h3{font-size:clamp(30px,8vw,40px);line-height:1;font-weight:500}
 .prog h3 .serif{font-size:.66em;color:#471224;margin-left:6px}
 .prog-price{font-size:15px;font-weight:500;white-space:nowrap}
 .prog-price small{font-size:12px;font-weight:400;color:var(--gra);margin-right:4px}
@@ -283,6 +283,7 @@ h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.08}
 @keyframes nudge{0%{transform:none;opacity:1}40%{transform:translateX(16px);opacity:0}41%{transform:translateX(-12px);opacity:0}100%{transform:none;opacity:1}}
 #spokoj .btn.nudge .arrow{animation:nudge .9s cubic-bezier(.45,0,.3,1) .15s 1 both}
 #spokoj .btn-s:hover,#spokoj .btn-s:focus-visible{background:transparent;color:#111;border-color:#111}#spokoj .btn-s:hover .arrow{transform:none;animation:nudge .9s cubic-bezier(.45,0,.3,1) 1 both}
+.cnt{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}.cnt.go{opacity:1;transform:none}.cnt strong{font-variant-numeric:tabular-nums}
 </style>
 <section class="calm" id="spokoj">
  <div class="breath" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -425,7 +426,7 @@ h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.08}
 @media(min-width:1000px){.vid-snd{display:inline-flex}.vid-m{cursor:pointer!important}}
 .vid.big .vid-close{display:inline-flex;position:absolute;right:10px;top:10px;z-index:1;background:#fff;color:var(--ink);padding:8px 12px;font-size:12px;font-weight:500}
 form{display:grid;gap:14px;background:#fff;padding:24px 18px 26px;border-top:3px solid #111;box-shadow:0 18px 40px rgba(0,0,0,.06)}
-.fhead{display:grid;gap:8px;padding-bottom:6px}.fhead .lbl{color:#471224}.fhead h3{font-size:clamp(26px,7vw,34px);font-weight:400}.fhead p{margin:0;font-size:14px;color:var(--gra)}
+.fhead{display:grid;gap:8px;padding-bottom:6px}.fhead .lbl{color:#471224}.fhead h3{font-size:clamp(26px,7vw,34px);font-weight:500}.fhead p{margin:0;font-size:14px;color:var(--gra)}
 .fstep{display:flex;align-items:center;gap:10px;margin:10px 0 -4px;font-size:13px;font-weight:500;letter-spacing:.02em;border-top:1px solid var(--lin);padding-top:16px}.fstep b{width:24px;height:24px;display:grid;place-content:center;background:#111;color:#fff;font-size:12px;font-weight:500}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{font-size:12px;font-weight:500;margin-bottom:8px;padding:0}
@@ -679,9 +680,18 @@ const fixH=()=>{stage.style.minHeight='';let m=0;const keep=si;for(let k=0;k<st.
 showStage(0,0);fixH();addEventListener('resize',()=>{clearTimeout(window.__fh);window.__fh=setTimeout(fixH,200)});
 
 /* pojawianie się elementów przy przewijaniu (jak w sekcji Spokój) */
-{const T=['#programy .sec-h','#progRail','#etapy .sec-h','#tabs','#zespol .sec-h','.team-ph','.team-b','#realizacje .sec-h','#filters','.rz','.all','.nums li','#showroomy .sec-h','.seg','.show-card','.k-h','.vid','#form','.ft-top'];
+{const T=['#programy .sec-h','#progRail','#etapy .sec-h','#tabs','#zespol .sec-h','.team-ph','.team-b','#realizacje .sec-h','#filters','.rz','.all','#showroomy .sec-h','.seg','.show-card','.k-h','.vid','#form','.ft-top'];
  const els=T.flatMap(t=>[...document.querySelectorAll(t)]);const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.08});
- els.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight)return;el.classList.add('rv');if(el.matches('.nums li'))el.style.transitionDelay=((i%4)*.12)+'s';io2.observe(el)})}
+ els.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight)return;el.classList.add('rv');io2.observe(el)})}
+
+/* liczby – odliczanie od 0, po kolei od lewej */
+{const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+ document.querySelectorAll('.team-n,.nums ul').forEach(list=>{const items=[...list.querySelectorAll('li')];
+  items.forEach(li=>{const st=li.querySelector('strong');const m=st.textContent.replace(/\s/g,'').match(/^(\d+)(.*)$/);if(!m)return;st._to=+m[1];st._suf=m[2];st.textContent='0'+st._suf;li.classList.add('cnt')});
+  const run=()=>items.forEach((li,k)=>setTimeout(()=>{li.classList.add('go');const st=li.querySelector('strong');if(st._to==null)return;const T=st._to>999?2000:1500,t0=performance.now();
+   const step=now=>{const x=Math.min(1,(now-t0)/T),e=1-Math.pow(1-x,3);st.textContent=fmt(Math.round(st._to*e))+st._suf;if(x<1)requestAnimationFrame(step)};requestAnimationFrame(step)},k*450));
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){items.forEach(li=>{li.classList.add('go');const st=li.querySelector('strong');if(st._to!=null)st.textContent=fmt(st._to)+st._suf});return}
+  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();run()}},{threshold:.35});io.observe(list)})}
 
 /* spokój – przewijane karty: licznik */
 {const cl=document.getElementById('calmList');if(cl){const up=()=>{const c=[...cl.children],w=c[0].offsetWidth+10,end=cl.scrollLeft+cl.clientWidth>=cl.scrollWidth-6,i=end?c.length-1:Math.min(c.length-1,Math.round(cl.scrollLeft/w));const cmp=document.querySelector('#spokoj a[href="oferta.html#programy"]');if(cmp&&end&&!cl._nudged&&cl.scrollWidth>cl.clientWidth+6){cl._nudged=1;cmp.classList.add('nudge');cmp.addEventListener('animationend',()=>cmp.classList.remove('nudge'),{once:true})}document.getElementById('calmNum').textContent=`0${i+1} / 0${c.length}`;document.getElementById('calmBar').style.left=(i*(100/c.length))+'%'};cl.addEventListener('scroll',up,{passive:true})}}
