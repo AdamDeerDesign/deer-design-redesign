@@ -44,6 +44,8 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 .hd .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .sygnet{display:block;width:28px;height:32px;background:currentColor;-webkit-mask:url(img/sygnet.svg) center/contain no-repeat;mask:url(img/sygnet.svg) center/contain no-repeat}
 .hd.on .sygnet{background:#fff}
+.logo-w{display:block;width:118px;aspect-ratio:130.6/23.8;background:currentColor;-webkit-mask:url(img/logo-word.svg) center/contain no-repeat;mask:url(img/logo-word.svg) center/contain no-repeat}
+@media(min-width:1000px){.logo-w{width:140px}}
 .hd-r{display:flex;align-items:center;gap:4px}
 .hd-tel{width:44px;height:44px;display:grid;place-content:center}
 .hd-tel svg{width:22px;height:22px}
@@ -67,7 +69,7 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 </style>
 <header class="hd" id="hd">
  <div class="wrap">
-  <a href="#top" aria-label="Deer Design – strona główna"><span class="sygnet"></span></a>
+  <a href="#top" aria-label="Deer Design – strona główna"><span class="logo-w"></span></a>
   <nav class="hd-nav" aria-label="Główna"><a href="#programy">Oferta</a><a href="#realizacje">Realizacje</a><a href="#etapy">Jak pracujemy</a><a href="#showroomy">Showroomy</a><a href="#kontakt">Kontakt</a></nav>
   <div class="hd-r"><a class="hd-tel" href="tel:+48883555647" aria-label="Zadzwoń: 883 555 647"><svg><use href="#i-tel"/></svg><span>883 555 647</span></a><button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false">Menu<i></i></button></div>
  </div>
@@ -88,7 +90,7 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 40%,rgba(0,0,0,.66) 76%,rgba(0,0,0,.9) 100%)}
 .hero-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--g)}
-.hero-c{display:grid;gap:16px;max-width:var(--max);width:100%;margin:0 auto 26px}
+.hero-c{display:grid;gap:16px;max-width:var(--max);width:100%;margin:0 auto 30px}
 .hero h1{font-size:clamp(31px,8.4vw,72px);line-height:1.06;max-width:12.5em}
 .hero p{margin:0;font-size:15px;max-width:30em;opacity:.88}
 .hero-a{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:6px}
@@ -97,7 +99,7 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
 .pause{display:inline-flex;align-items:center;gap:8px;font:500 11px/1 Poppins;letter-spacing:.18em;text-transform:uppercase;opacity:.8;min-height:44px}
 .logo-cut{max-width:var(--max);width:100%;margin:0 auto;aspect-ratio:972/134;background:currentColor;-webkit-mask:url(img/logotyp.svg) center/100% 100% no-repeat;mask:url(img/logotyp.svg) center/100% 100% no-repeat}
 @media(max-height:680px){.hero p{display:none}}@media(max-height:600px){.hero h1{font-size:27px}}
-@media(min-width:1000px){.hero-c{grid-template-columns:1.3fr 1fr;align-items:end;gap:20px 48px;margin-bottom:40px}.hero h1{grid-row:1/3}.hero-a{justify-content:flex-start;gap:36px}.hero{height:100vh;height:100svh}.hero .logo-cut{max-width:none;width:96vw;margin:0 0 -2.6vw calc(50% - 48vw)}}
+@media(min-width:1000px){.hero-c{grid-template-columns:1.3fr 1fr;align-items:end;gap:20px 48px;margin-bottom:64px}.hero h1{grid-row:1/3}.hero-a{justify-content:flex-start;gap:36px}.hero{height:100vh;height:100svh}.hero .logo-cut{max-width:none;width:96vw;margin:0 0 -2.6vw calc(50% - 48vw)}}
 @media(min-width:1000px){#programy{padding-top:128px!important}}
 </style>
 <section class="hero" aria-label="Wnętrza pod klucz">
@@ -112,7 +114,7 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
     <div class="hero-a"><a class="hero-link" href="#kontakt">Umów spotkanie w showroomie <svg class="arrow"><use href="#i-arr"/></svg></a><button class="pause" id="pause" aria-pressed="false">❙❙ Pauza</button></div>
    </div>
   </div>
-  <div class="logo-cut" role="img" aria-label="Deer Design"></div>
+
  </div>
 </section>
 
@@ -520,8 +522,9 @@ const $=s=>document.querySelector(s), arr='<svg class="arrow"><use href="#i-arr"
 
 /* nagłówek, menu boczne, pasek CTA */
 const hd=$('#hd'),hero=document.querySelector('.hero'),bar=$('#bar'),kontakt=$('#kontakt');
-const onScroll=()=>{const y=scrollY,h=hero.offsetHeight;hd.classList.toggle('on',y>h-80);const kt=kontakt.getBoundingClientRect().top;bar.classList.toggle('on',y>h*0.9&&kt>innerHeight*0.6)};
+const onScroll=()=>{const y=scrollY,h=hero.offsetHeight;hd.classList.toggle('on',hero.getBoundingClientRect().bottom<=hd.offsetHeight);const kt=kontakt.getBoundingClientRect().top;bar.classList.toggle('on',y>h*0.9&&kt>innerHeight*0.6)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
+addEventListener('resize',onScroll);addEventListener('load',onScroll);
 const menu=$('#menu'),burger=$('#burger'),scrim=$('#scrim');
 const setMenu=o=>{menu.classList.toggle('open',o);scrim.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o);burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
 burger.onclick=()=>setMenu(true);$('#menuX').onclick=()=>setMenu(false);scrim.onclick=()=>setMenu(false);
