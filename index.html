@@ -205,6 +205,33 @@ h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
  </div>
 </section>
 
+<!-- ZESPÓŁ – autentyczność marki: ludzie, którzy odpowiadają za wnętrze -->
+<style>
+.team{padding:72px 0 0;background:#fff}
+.team .sec-h{margin-bottom:24px}
+.team-ph{position:relative;margin:0;overflow:hidden;background:#ddd}
+.team-ph img{width:100%;aspect-ratio:1233/674;object-fit:cover;object-position:50% 30%}
+.team-ph figcaption{position:absolute;left:0;bottom:0;background:#fff;padding:10px 16px 0 0;font:500 11px/1 Poppins;letter-spacing:.2em;text-transform:uppercase;color:var(--gra)}
+.team-b{display:grid;gap:22px;padding-top:24px;padding-bottom:72px}
+.team-b p{margin:0;font-size:17px;line-height:1.6;max-width:32em}
+.team-n{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.team-n li{padding:16px 10px 0 0;display:grid;gap:6px;align-content:start}
+.team-n strong{font-weight:300;font-size:clamp(30px,8vw,48px);line-height:1}
+.team-n span{font-size:12.5px;color:var(--gra);line-height:1.4}
+.team-b .more{margin-top:4px;justify-self:start}
+@media(min-width:1000px){.team{padding-top:128px}.team-ph{max-width:var(--max);margin:0 auto;width:calc(100% - 2*var(--g))}.team-b{grid-template-columns:1.1fr 1fr;gap:24px 72px;padding-top:40px;padding-bottom:128px;align-items:start}.team-b p{font-size:19px;grid-row:1/3}}
+@media(max-width:999px){.team-ph{margin:0}}
+</style>
+<section class="team" id="zespol">
+ <div class="wrap sec-h"><span class="lbl">Zespół Deer Design</span><h2>Za każdym wnętrzem stoją konkretni ludzie.</h2></div>
+ <figure class="team-ph"><img src="img/zespol.jpg" alt="Zespół Deer Design" loading="lazy"></figure>
+ <div class="wrap team-b">
+  <p>Architekci, koordynatorzy i managerowie, którzy od dziesięciu lat wykańczają wnętrza pod klucz. Prowadzi Cię dedykowany architekt, a koordynator pilnuje prac – od pierwszego spotkania w showroomie po odbiór kluczy.</p>
+  <ul class="team-n"><li><strong>180+</strong><span>architektów, koordynatorów i managerów</span></li><li><strong>400+</strong><span>branżystów na budowach</span></li><li><strong>10</strong><span>lat wykańczania wnętrz</span></li></ul>
+  <a class="more" href="#" data-next="Strona Pracownia – poznaj zespół">Poznaj nasz zespół <svg class="arrow"><use href="#i-arr"/></svg></a>
+ </div>
+</section>
+
 <!-- SPOKÓJ – poza brandbookiem: szałwiowa zieleń, powolny „oddech” -->
 <style>
 .calm{position:relative;overflow:hidden;background:linear-gradient(180deg,#E9EEE7 0%,#DCE5DA 100%);color:#22302A;padding:84px 0 76px}
