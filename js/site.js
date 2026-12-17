@@ -98,7 +98,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if
 
 /* Raty – rysunek architektoniczny rysuje się „na żywo”, gdy sekcja wejdzie na ekran */
 (()=>{const s=document.querySelector('[data-draw]');if(!s)return;const svg=s.querySelector('.plan'),li=[...s.querySelectorAll('.r-steps li')];if(!svg)return;
-let t=0;const groups=['.d1','.d2','.d3'];groups.forEach((g,gi)=>{svg.querySelectorAll(g+' path').forEach(p=>{const L=p.getTotalLength?p.getTotalLength():300;const dur=Math.min(2.4,Math.max(.6,L/(gi?260:200)));p.style.setProperty('--d',t.toFixed(2)+'s');p.style.setProperty('--t',dur.toFixed(2)+'s');t+=dur*.37});li[gi]&&(li[gi]._at=gi?t*0.85:0)});
+let t=0;const groups=['.d1','.d2','.d3'];groups.forEach((g,gi)=>{svg.querySelectorAll(g+' path').forEach(p=>{const L=p.getTotalLength?p.getTotalLength():300;const dur=Math.min(1.5,Math.max(.4,L/(gi?420:320)));p.style.setProperty('--d',t.toFixed(2)+'s');p.style.setProperty('--t',dur.toFixed(2)+'s');t+=dur*.31});li[gi]&&(li[gi]._at=gi?t*0.85:0)});
 const d4=svg.querySelector('.d4'),d5=svg.querySelector('.d5');d4&&d4.style.setProperty('--d',t.toFixed(2)+'s');d5&&d5.style.setProperty('--d',(t+.6).toFixed(2)+'s');if(li[3])li[3]._at=t+.6;
 let timers=[];const run=()=>{svg.classList.add('go');li.forEach(l=>timers.push(setTimeout(()=>l.classList.add('on'),(l._at||0)*1000)))};
 const reset=()=>{timers.forEach(clearTimeout);timers=[];svg.classList.remove('go');li.forEach(l=>l.classList.remove('on'))};
@@ -115,3 +115,12 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
  const to=+n.dataset.count,suf=n.dataset.suf||'',t0=performance.now(),fmt=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
  const st=now=>{const x=Math.min(1,(now-t0)/2000),k=1-Math.pow(1-x,3);n.textContent=fmt(Math.round(to*k))+suf;if(x<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.3});
 if(n){n.textContent='0'+(n.dataset.suf||'');io.observe(n)}if(im)io.observe(im)})();
+
+/* Zalety – slider z licznikiem (mobile) */
+(()=>{const l=document.getElementById('advList');if(!l)return;const num=document.getElementById('advNum'),c=[...l.children];
+const up=()=>{const w=c[0].offsetWidth+10,end=l.scrollLeft+l.clientWidth>=l.scrollWidth-6,i=end?c.length-1:Math.min(c.length-1,Math.round(l.scrollLeft/w));num.textContent=String(i+1).padStart(2,'0')+' / '+String(c.length).padStart(2,'0')};
+l.addEventListener('scroll',()=>requestAnimationFrame(up),{passive:true});
+document.querySelectorAll('.adv-ctl button').forEach(b=>b.addEventListener('click',()=>l.scrollBy({left:(+b.dataset.dir)*(c[0].offsetWidth+10),behavior:'smooth'})));up()})();
+
+/* Deer Connect (mobile) – telefon obok liczby i listy */
+(()=>{const im=document.querySelector('.cat-img'),n=document.querySelector('.cat-n');if(!im||!n)return;const up=()=>{if(innerWidth>=1000){im.style.removeProperty('--ct');return}const p=im.parentElement.getBoundingClientRect(),r=n.getBoundingClientRect();im.style.setProperty('--ct',(r.top-p.top-30)+'px')};addEventListener('resize',up);addEventListener('load',up);up()})();

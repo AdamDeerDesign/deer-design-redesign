@@ -1,5 +1,5 @@
 /* Deer Design 2027 – wspólne style podstron */
-:root{color-scheme:light;--ink:#111;--gra:#4D4D4D;--lin:#E2DEDA;--off:#F6F6F6;--g:20px;--max:1240px;--go:#471224;--go2:#2E0B17;--shade:linear-gradient(0deg,rgba(46,11,23,.92) 0%,rgba(71,18,36,.6) 30%,rgba(71,18,36,.12) 60%,rgba(71,18,36,0) 78%)}
+:root{color-scheme:light;--ink:#111;--gra:#4D4D4D;--lin:#E2DEDA;--off:#F6F6F6;--g:20px;--max:1240px;--go:#471224;--go2:#2E0B17;--shade:linear-gradient(0deg,rgba(12,6,8,.92) 0%,rgba(24,9,14,.72) 24%,rgba(40,11,21,.32) 44%,rgba(46,11,23,0) 60%)}
 *{box-sizing:border-box;min-width:0;border-radius:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:#fff;color:var(--ink);font:300 16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
