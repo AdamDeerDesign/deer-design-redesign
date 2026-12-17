@@ -190,7 +190,7 @@ h1,h2,h3{font-weight:500;margin:0;letter-spacing:-.02em;line-height:1.08}
 .ft details[open] summary svg{transform:rotate(45deg)}
 .ft details ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px;font-size:14px;color:rgba(255,255,255,.65)}
 .ft details a{text-decoration:none}.ft details a:hover{color:#fff}
-.ft-c{display:grid;gap:14px;margin:0 0 36px}
+.ft-c{display:grid;gap:14px;margin:0 0 36px;align-content:start}
 .ft-c .lbl{color:rgba(255,255,255,.55)}
 .ft-c a.big{font-size:30px;font-weight:300;text-decoration:none}
 .ft-c .btn{justify-self:start}
@@ -270,3 +270,10 @@ fieldset.bad legend{color:#b3261e}
 .sent p{margin:0;color:var(--gra)}
 
 .hn{position:relative}.hn>a{display:inline-flex;align-items:center;gap:4px}.hn .chev{width:14px;height:14px;transition:transform .25s}.hn-d{position:absolute;left:-24px;top:100%;padding-top:18px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s;z-index:70}.hn-in{background:#fff;color:#111;min-width:260px;padding:10px 0;box-shadow:0 18px 40px rgba(0,0,0,.14);display:grid}.hn-in a{padding:11px 24px;font-size:14px;font-weight:400;text-decoration:none;white-space:nowrap;opacity:1}.hn-in a:hover{background:#F6F4F1;text-decoration:none}.hn-in .hn-all{border-top:1px solid var(--lin);margin-top:6px;padding-top:14px;font-weight:500;color:#471224}.hn:hover .hn-d,.hn:focus-within .hn-d{opacity:1;visibility:visible;transform:none}.hn:hover .chev{transform:rotate(180deg)}.menu nav details{border-bottom:1px solid var(--lin)}.menu nav summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:13px 0;font-size:19px;cursor:pointer}.menu nav summary::-webkit-details-marker{display:none}.menu nav summary i{position:relative;width:14px;height:14px;flex:none}.menu nav summary i::before,.menu nav summary i::after{content:"";position:absolute;left:0;top:50%;width:14px;height:1.5px;background:currentColor;transition:transform .25s}.menu nav summary i::after{transform:rotate(90deg)}.menu nav details[open] summary i::after{transform:rotate(0)}.menu nav .mn-s{display:grid;padding:0 0 12px 14px;border-left:1px solid var(--lin);margin:0 0 4px 2px}.menu nav .mn-s a{border:0;padding:8px 0;font-size:15px;color:var(--gra)}.menu nav .mn-s a:first-child{color:#111;font-weight:500}.menu nav details:first-of-type .mn-s a:first-child{color:var(--gra);font-weight:400}
+
+/* desktop: zdjęcia realizacji na szerokość treści (od logo do telefonu) */
+@media(min-width:1000px){
+.full,.pair{max-width:var(--max);margin-left:auto;margin-right:auto;padding:0 var(--g);box-sizing:border-box}
+.full img{max-height:84vh}
+.pair img{aspect-ratio:4/5}
+}
